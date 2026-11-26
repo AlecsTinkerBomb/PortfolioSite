@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monte Ne Artists Retreat — AW</title>
+  <title>Monte Ne Artists Retreat — Alec Wright</title>
+  <meta name="description" content="An artists' retreat and dwelling at Monte Ne, Arkansas: architecture studio work by Alec Wright, January – May 2025, Fay Jones School of Architecture and Design.">
+  <!-- Link previews (LinkedIn, iMessage, Slack…): these need full URLs, so they point at the live site -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alec Wright">
+  <meta property="og:title" content="Monte Ne Artists Retreat — Alec Wright">
+  <meta property="og:description" content="An artists' retreat and dwelling at Monte Ne, Arkansas: architecture studio work by Alec Wright, January – May 2025, Fay Jones School of Architecture and Design.">
+  <meta property="og:url" content="https://alecportfolio.aleccwright2.workers.dev/monte-ne-artists-retreat">
+  <meta property="og:image" content="https://alecportfolio.aleccwright2.workers.dev/assets/sm/p1carouselcover.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="prefetch" href="chimera-co-living-unit.html">
   <link rel="icon" href="assets/logo.png" type="image/png">
   <script>document.documentElement.classList.add('js');try{var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))document.documentElement.classList.add('night');}catch(e){}</script>
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -155,7 +167,7 @@
 
     .project-meta {
       display: flex;
-      gap: 48px;
+      gap: 28px 48px; /* rows, columns — the details wrap when they don't fit on one line */
       flex-wrap: wrap;
       padding-bottom: 48px;
       border-bottom: 1px solid rgba(0,0,0,0.08);
@@ -417,11 +429,127 @@
       .nav-btn-label    { padding: 14px 18px; }
       .project-nav-btn--large .nav-btn-label { padding: 16px 20px; }
     }
+
+    /* ── PREVIOUS PROJECT — a large card at the end of the page, leading back to the project
+          before this one (the oldest leads to the most recent). Clicking it grows its picture
+          to fill the screen, which is exactly how that project's page opens. ── */
+    .prev-project {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 112px 48px 64px;
+    }
+
+    .prev-link {
+      display: block;
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .prev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      font-size: var(--text-sm);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #999999;
+    }
+
+    .prev-count { font-variant-numeric: tabular-nums; }
+
+    .prev-frame {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 21 / 9;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.08); /* keeps a white drawing from melting into the page */
+      background: #eeeeee;
+    }
+
+    .prev-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .prev-link:hover .prev-frame img { transform: scale(1.03); }
+
+    .prev-bottom {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .prev-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prev-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .prev-meta {
+      font-size: var(--text-sm);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999999;
+    }
+
+    .prev-arrow {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin-left: auto;
+      border: 1.5px solid rgba(0,0,0,0.18);
+      border-radius: 50%;
+      color: #111111;
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .prev-link:hover .prev-arrow {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+      transform: translateX(-4px);
+    }
+
+    .prev-link:hover .prev-arrow--forward { transform: translateX(4px); }
+
+    /* the picture as it grows to full screen (placed over the card by the script) */
+    .prev-expand {
+      position: fixed;
+      z-index: 1000;
+      object-fit: cover;
+      border-radius: 16px;
+      pointer-events: none;
+      transition: top 0.65s cubic-bezier(0.65, 0, 0.35, 1), left 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+                  width 0.65s cubic-bezier(0.65, 0, 0.35, 1), height 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+                  border-radius 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    @media (max-width: 640px) {
+      .prev-project { padding: 72px 20px 40px; }
+      .prev-frame   { aspect-ratio: 16 / 10; border-radius: 12px; }
+      .prev-arrow   { width: 42px; height: 42px; }
+    }
   </style>
 </head>
 <body>
 
-<img class="hero-image" src="assets/p1carouselcover.jpg" srcset="assets/sm/p1carouselcover.jpg 1600w, assets/p1carouselcover.jpg 3200w" sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" alt="Project One cover" fetchpriority="high" style="background-image: url('assets/sm/p1carouselcover.jpg');">
+<img class="hero-image" src="assets/p1carouselcover.jpg" srcset="assets/sm/p1carouselcover.jpg 1600w, assets/p1carouselcover.jpg 3200w" sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" alt="Monte Ne Artists Retreat cover" fetchpriority="high" style="background-image: url('assets/sm/p1carouselcover.jpg');">
 
 <div class="hero-overlay" aria-hidden="true"></div>
 
@@ -567,7 +695,29 @@
     </section>
   </div>
 
-  <div style="width: 100vw; margin-left: calc(50% - 50vw); background: #ffffff; height: 48px;"></div>
+  <!-- Previous project (the oldest leads back to the most recent) -->
+  <section class="prev-project" aria-label="Most recent project">
+    <a class="prev-link" href="chimera-co-living-unit.html">
+      <span class="prev-top">
+        <span>Most recent project</span>
+        <span class="prev-count">04 / 04</span>
+      </span>
+      <span class="prev-frame">
+        <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyWxs3vbkRIrHIySB0HrXW6F4RgmvYzcJI/I2AsApb34zXLafeSWFys0fOOGU9GHpXaP4stLGSGWCC5nuViGPMcIi557ZJ/SuWs6l7ROmiqdryMvx1oK6TdW8sKQpBKCoCrhtw6k/nRVPXfEd9ra+XdOgiDbhGiAAH+f60VpS5lFKW5lVcXJuOx//Z');" class="ph ph-wait" src="assets/p4carouselcover.jpg" srcset="assets/sm/p4carouselcover.jpg 1600w, assets/p4carouselcover.jpg 3200w" sizes="(max-width: 1200px) 100vw, 1104px" width="3200" height="1800" loading="lazy" decoding="async" alt="">
+      </span>
+      <span class="prev-bottom">
+        <span class="prev-text">
+          <span class="prev-title">Chimera Co-Living Unit</span>
+          <span class="prev-meta">Architecture &middot; August &ndash; December 2026</span>
+        </span>
+        <span class="prev-arrow prev-arrow--forward" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </span>
+    </a>
+  </section>
 
 </main>
 
@@ -716,6 +866,43 @@
       }
     })();
   });
+
+  // Previous project: its picture grows from the card to the full screen, then that page
+  // opens on the same picture. (A modified click, e.g. to open a new tab, works as normal.)
+  (function () {
+    const link = document.querySelector('.prev-link');
+    if (!link) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    link.addEventListener('click', function (e) {
+      if (reduceMotion || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const frame = link.querySelector('.prev-frame');
+      const img   = frame.querySelector('img');
+      const r     = frame.getBoundingClientRect();
+      const grow  = document.createElement('img');
+      grow.className = 'prev-expand';
+      grow.alt = '';
+      grow.src = img.currentSrc || img.src;
+      grow.style.top    = r.top + 'px';
+      grow.style.left   = r.left + 'px';
+      grow.style.width  = r.width + 'px';
+      grow.style.height = r.height + 'px';
+      document.body.appendChild(grow);
+      void grow.offsetWidth;
+      grow.style.top = '0px';
+      grow.style.left = '0px';
+      grow.style.width = '100vw';
+      grow.style.height = '100vh';
+      grow.style.borderRadius = '0px';
+      setTimeout(function () { window.location.href = link.href; }, 680);
+    });
+
+    // Coming back with the browser's Back button: clear the grown picture away
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) document.querySelectorAll('.prev-expand').forEach(function (n) { n.remove(); });
+    });
+  })();
 </script>
 
 </body>

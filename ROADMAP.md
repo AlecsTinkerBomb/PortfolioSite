@@ -1,0 +1,76 @@
+# Site roadmap
+
+Tracks the "make it more slick" list from the creative overview (Nov 26, 2026).
+This file is not published (it's listed in `.assetsignore`).
+
+## Done — Nov 26, 2026
+
+- [x] **Previous-project link** at the end of every project page (changed from "next" at
+      your request): a large card with the previous project's cover, name and semester.
+      Clicking it grows the picture to full screen, which is how that page opens.
+      Chimera → Civil Culinary → Fayetteville → Monte Ne; Monte Ne, the oldest, loops to
+      Chimera as "Most recent project".
+- [x] **Live caption on the carousel**: "04 / 04", the project name and type · semester sit
+      above the front card and swap as the ring turns. The names moved off the cards
+      themselves so they aren't shown twice (cards still waiting for images keep theirs).
+- [x] **Side cards no longer mirror-image**: cards turned away from you flip so their pictures
+      read the right way round, lightly shaded.
+- [x] **Who you are, on the landing screen**: "Architecture Student / Fay Jones School ·
+      University of Arkansas" top-left.
+- [x] **About panel**: an About tab next to Contact grows into a panel with your photo, bio
+      and links (replaces the old hidden About page).
+- [x] **Link previews**: real page titles ("Alec Wright — Architecture Portfolio",
+      "Chimera Co-Living Unit — Alec Wright"…), descriptions, and preview images on every
+      page, including the bare site address. The gallery's preview image is
+      `assets/og-image.jpg`, a 1200×630 crop of the Chimera model photo.
+- [x] **Night-mode switch**: moon / sun button beside About. It eases between day and night
+      and lasts for the visit (project pages follow it).
+- [x] **Details row wraps** instead of running off the edge (was broken on phones for
+      Civil Culinary; needed for Chimera's four details).
+- [x] **Copy fixes**: "precident" → "precedent"; "Fayetteville art hall" capitalised;
+      "Fayetteville, Arkansas"; "analysis'" → "analyses"; "in preparation for"; Civil
+      Culinary's title said 2023 but its Duration says January – May 2026 (now matches);
+      cover images described by project name instead of "Project One cover" etc.
+- [x] **Found and fixed along the way**: the carousel was meant to enlarge the front card
+      and shrink the others, but that animation never ran (and filled the browser console
+      with warnings on every frame). It works now.
+- [x] **Chimera Co-Living Unit** added as the 4th project and the landing card, with its
+      page, cover, spread 1, and Isaac Davis credited as partner.
+
+- [x] **Chimera model photos — test layout** under spread 1: renamed your 10 photos to
+      `p4-model-*.jpg` (and removed `NW_Axon.jpg`, an exact copy of the cover). A full-width
+      opener, then rows that keep each photo whole at one shared height, short captions,
+      and click-to-enlarge with arrow-key browsing. Captions are placeholders.
+
+## Waiting on you — needs files
+
+- [ ] **Magazine-style project pages** (biggest upgrade). The Chimera model photos are the
+      first test of this. Next: export the separate drawings and renders from each board
+      (plans, sections, renders, diagrams as their own images) so the boards get the same
+      treatment.
+- [ ] **Chimera model photo captions**: the test layout's captions are my descriptions of
+      what each photo shows; replace them with yours.
+- [ ] **CV in the About panel**: send a PDF of your CV and I'll add a "Download CV" link.
+- [ ] **Moving model video**: a 5–10 second silent clip of the Chimera model (if the roof
+      moves, show it moving). Under 25 MB, MP4. It can be the Chimera page's opening image
+      and/or play on the front carousel card.
+- [ ] **More Chimera content**: the written description for the page, and any further
+      spreads / parts.
+
+## Waiting on a decision
+
+- [ ] **Civil Culinary *Center* or *School*?** The card, page title and link preview say
+      Center; the "Final Work" heading and its paragraph say School.
+- [ ] **Civil Culinary, which warehouse?** "Final Work" says the Porter *Produce* Warehouse;
+      Part 2 says the Porter *Art* Warehouse. Fine if they're two different buildings.
+
+## Notes
+
+- Live site: https://alecportfolio.aleccwright2.workers.dev (deploys from GitHub).
+- The working folder is `Box\Website Master Folder\VS Code Database`. The copy on the
+  Desktop is an old clone (Aug 2026) — don't add files there.
+- New images go in `originals/`, then run
+  `powershell -ExecutionPolicy Bypass -File tools\optimize-images.ps1`.
+- Adding a project: add it to `PROJECTS` in `portfolio.html` (move `recent: true` to it),
+  copy a project page and set its `PROJECT_INDEX`, point its previous-project card at the
+  project before it, and point Monte Ne's "Most recent project" card at the new one.

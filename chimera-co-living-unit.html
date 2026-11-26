@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chimera Co-Living Unit — Alec Wright</title>
+  <meta name="description" content="A co-living unit under a nested, telescoping roof: studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
+  <!-- Link previews (LinkedIn, iMessage, Slack…): these need full URLs, so they point at the live site -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Alec Wright">
+  <meta property="og:title" content="Chimera Co-Living Unit — Alec Wright">
+  <meta property="og:description" content="A co-living unit under a nested, telescoping roof: studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
+  <meta property="og:url" content="https://alecportfolio.aleccwright2.workers.dev/chimera-co-living-unit">
+  <meta property="og:image" content="https://alecportfolio.aleccwright2.workers.dev/assets/sm/p4carouselcover.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="prefetch" href="civil-culinary-center.html">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <script>document.documentElement.classList.add('js');try{var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))document.documentElement.classList.add('night');}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Zodiak', Georgia, serif;
+      --font-ui:      'Satoshi', system-ui, -apple-system, sans-serif;
+      --text-sm:   0.8125rem;
+      --text-base: 1rem;
+      --text-lg:   1.125rem;
+      --text-xl:   1.5rem;
+      --text-2xl:  2rem;
+      --text-3xl:  2.625rem;
+      --text-4xl:  3.5rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-ui);
+      background: #111111;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .hero-image {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100vh;
+      object-fit: cover;
+      /* the small cover (already cached from the carousel) shows until the full one arrives */
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      will-change: opacity;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.10) 45%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 28px;
+      left: 32px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin: -8px -14px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .back-btn:hover { color: #000000; }
+
+    /* Over the white content panel: dark pill so it stays readable */
+    .back-btn.on-panel {
+      color: rgba(255,255,255,0.9);
+      background-color: rgba(15,15,15,0.75);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .back-btn.on-panel:hover { color: #ffffff; }
+
+    .hero-title-block {
+      position: fixed;
+      bottom: 48px;
+      left: 48px;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, var(--text-4xl));
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .scroll-hint {
+      position: fixed;
+      bottom: 32px;
+      right: 48px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.45);
+      pointer-events: none;
+    }
+
+    .scroll-hint-text {
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint svg { animation: bob 2s ease-in-out infinite; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(4px); }
+    }
+
+    .content-panel {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      margin-top: 100vh;
+      min-height: 100vh;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .panel-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 72px 48px 0;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 28px 48px; /* rows, columns — the details wrap when they don't fit on one line */
+      flex-wrap: wrap;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      margin-bottom: 64px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meta-label {
+      font-size: var(--text-sm);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999999;
+    }
+
+    .meta-value {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .project-section { margin-bottom: 64px; }
+
+    .section-label {
+      font-size: var(--text-sm);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #aaaaaa;
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 400;
+      color: #111111;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      margin-bottom: 0;
+    }
+
+    .section-body {
+      font-size: var(--text-lg);
+      line-height: 1.8;
+      color: #444444;
+    }
+
+    .section-body + .section-body { margin-top: 20px; }
+
+    .section-rule {
+      border: none;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      margin: 64px 0;
+    }
+
+    .project-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 80px;
+      padding: 0 10%;
+    }
+
+    .project-nav-btn {
+      position: relative;
+      display: block;
+      border: 2px solid rgba(0,0,0,0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1.6 / 1;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .project-nav-btn--large {
+      grid-column: 1 / -1;
+      aspect-ratio: 2.2 / 1;
+    }
+
+    .project-nav-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+      border-color: rgba(0,0,0,0.30);
+    }
+
+    .project-nav-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .project-nav-btn:hover img { transform: scale(1.04); }
+
+    .project-nav-btn--large img { transform: scale(1.0); }
+    .project-nav-btn--large:hover img { transform: scale(1.04); }
+
+    .project-nav-btn--p2 img {
+      transform: scale(1.25);
+      object-position: 72% center;
+    }
+    .project-nav-btn--p2:hover img {
+      transform: scale(1.30);
+      object-position: 72% center;
+    }
+
+    .project-nav-btn--p1 img {
+      transform: scale(1.03);
+      object-position: center top;
+    }
+    .project-nav-btn--p1:hover img {
+      transform: scale(1.07);
+      object-position: center top;
+    }
+
+    .nav-btn-label {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.70) 0%, rgba(0,0,0,0.15) 50%, transparent 75%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 32px;
+      transition: background 0.25s ease;
+    }
+
+    .project-nav-btn:hover .nav-btn-label {
+      background: linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.20) 55%, transparent 80%);
+    }
+
+    .project-nav-btn--p2 .nav-btn-label {
+      background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.08) 45%, transparent 70%);
+    }
+    .project-nav-btn--p2:hover .nav-btn-label {
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.12) 50%, transparent 75%);
+    }
+
+    .project-nav-btn--large .nav-btn-label {
+      background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.05) 40%, transparent 65%);
+    }
+    .project-nav-btn--large:hover .nav-btn-label {
+      background: linear-gradient(to top, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.08) 45%, transparent 70%);
+    }
+
+    .nav-btn-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 4px;
+    }
+
+    .nav-btn-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .project-nav-btn--large .nav-btn-title { font-size: var(--text-2xl); }
+    .project-nav-btn--large .nav-btn-label { padding: 32px 40px; }
+
+    .back-to-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bbbbbb;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-to-nav:hover { color: #111111; }
+    .back-to-nav svg { transition: transform 0.2s ease; }
+    .back-to-nav:hover svg { transform: translateY(-3px); }
+
+    .nav-btn-arrow {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.8);
+      animation: arrowPulse 2.4s ease-in-out infinite;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-nav-btn:hover .nav-btn-arrow {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.9);
+      animation: none;
+    }
+
+    .nav-btn-arrow--grey {
+      border-color: rgba(0,0,0,0.25);
+      color: rgba(0,0,0,0.5);
+    }
+
+    .project-nav-btn:hover .nav-btn-arrow--grey {
+      background: rgba(0,0,0,0.08);
+      border-color: rgba(0,0,0,0.5);
+    }
+
+    @keyframes arrowPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.08); }
+    }
+
+    .project-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── IMAGE PLACEHOLDERS ── each image shows a tiny blurred preview (inline background)
+       until the real one has loaded, then sharpens into it. Only when JS runs (.js on <html>). */
+    .js img.ph {
+      background-size: cover;
+      background-position: center;
+      filter: blur(12px);
+      clip-path: inset(0);
+      transition: filter 0.6s ease;
+    }
+
+    .js img.ph-wait { object-position: -99999px -99999px !important; }
+    .js img.ph-in   { transition: none; }
+    .js img.ph-done { filter: blur(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js img.ph { transition: none; }
+    }
+
+    html {
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+    html::-webkit-scrollbar { display: none; }
+
+    .scroll-dot {
+      position: fixed;
+      right: 15px;
+      top: 16px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+      mix-blend-mode: difference;
+      z-index: 11;
+      pointer-events: none;
+      will-change: translate, scale;
+      scale: 1 1;
+      transform-origin: center;
+      transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (max-width: 640px) {
+      .hero-title-block { left: 24px; bottom: 36px; }
+      .back-btn         { left: 24px; }
+      .scroll-hint      { right: 24px; }
+      .panel-inner      { padding: 48px 24px 80px; }
+      .project-meta     { gap: 28px; }
+      .project-nav      { gap: 12px; padding: 0 12px; }
+      .nav-btn-title    { font-size: var(--text-base); }
+      .project-nav-btn--large .nav-btn-title { font-size: var(--text-lg); }
+      .nav-btn-label    { padding: 14px 18px; }
+      .project-nav-btn--large .nav-btn-label { padding: 16px 20px; }
+    }
+
+    /* This cover is dark in the top-left corner, so the Gallery button starts out light */
+    .back-btn       { color: rgba(255,255,255,0.85); }
+    .back-btn:hover { color: #ffffff; }
+
+    /* ── PREVIOUS PROJECT — a large card at the end of the page, leading back to the project
+          before this one (the oldest leads to the most recent). Clicking it grows its picture
+          to fill the screen, which is exactly how that project's page opens. ── */
+    .prev-project {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 112px 48px 64px;
+    }
+
+    .prev-link {
+      display: block;
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .prev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      font-size: var(--text-sm);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #999999;
+    }
+
+    .prev-count { font-variant-numeric: tabular-nums; }
+
+    .prev-frame {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 21 / 9;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.08); /* keeps a white drawing from melting into the page */
+      background: #eeeeee;
+    }
+
+    .prev-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .prev-link:hover .prev-frame img { transform: scale(1.03); }
+
+    .prev-bottom {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .prev-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prev-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .prev-meta {
+      font-size: var(--text-sm);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999999;
+    }
+
+    .prev-arrow {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin-left: auto;
+      border: 1.5px solid rgba(0,0,0,0.18);
+      border-radius: 50%;
+      color: #111111;
+      transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .prev-link:hover .prev-arrow {
+      background: #111111;
+      border-color: #111111;
+      color: #ffffff;
+      transform: translateX(-4px);
+    }
+
+    .prev-link:hover .prev-arrow--forward { transform: translateX(4px); }
+
+    /* the picture as it grows to full screen (placed over the card by the script) */
+    .prev-expand {
+      position: fixed;
+      z-index: 1000;
+      object-fit: cover;
+      border-radius: 16px;
+      pointer-events: none;
+      transition: top 0.65s cubic-bezier(0.65, 0, 0.35, 1), left 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+                  width 0.65s cubic-bezier(0.65, 0, 0.35, 1), height 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+                  border-radius 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    @media (max-width: 640px) {
+      .prev-project { padding: 72px 20px 40px; }
+      .prev-frame   { aspect-ratio: 16 / 10; border-radius: 12px; }
+      .prev-arrow   { width: 42px; height: 42px; }
+    }
+
+    /* ── MODEL PHOTOS — each photo whole, at its own proportions. Photos in a row share one
+          height (each figure grows by its width ÷ height, --r), so nothing gets cropped.
+          Click any photo to see it full screen. ── */
+    .ps-head {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 112px 48px 40px;
+    }
+
+    .photo-set {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .photo-set figure { margin: 0; }
+
+    .photo-set img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .photo-set figcaption {
+      margin-top: 12px;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      color: #999999;
+    }
+
+    .ps-full figcaption { padding: 0 48px; }
+
+    .ps-row {
+      display: flex;
+      gap: 14px;
+      padding: 0 48px;
+    }
+
+    .ps-row figure {
+      flex: var(--r) 1 0;
+      min-width: 0;
+    }
+
+    .ps-row img { border-radius: 6px; }
+
+    @media (max-width: 640px) {
+      .ps-head             { padding: 72px 24px 32px; }
+      .photo-set           { gap: 28px; }
+      .ps-full figcaption  { padding: 0 20px; }
+      .ps-row              { flex-direction: column; gap: 28px; padding: 0 20px; }
+    }
+
+    /* full-screen view of one photo */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 64px 80px 28px;
+      background: rgba(12,12,12,0.98);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 140px);
+      object-fit: contain;
+    }
+
+    .lb-caption {
+      min-height: 1.5em;
+      font-size: var(--text-sm);
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+    }
+
+    .lb-btn {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: none;
+      color: rgba(255,255,255,0.75);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lb-btn:hover { background: rgba(255,255,255,0.1); color: #ffffff; }
+    .lb-close { top: 16px; right: 16px; }
+    .lb-prev  { left: 16px;  top: 50%; transform: translateY(-50%); }
+    .lb-next  { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 640px) {
+      .lightbox         { padding: 64px 12px 72px; }
+      .lb-prev, .lb-next { top: auto; bottom: 12px; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lightbox, .lightbox.is-open { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<img class="hero-image" src="assets/p4carouselcover.jpg" srcset="assets/sm/p4carouselcover.jpg 1600w, assets/p4carouselcover.jpg 3200w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Chimera Co-Living Unit model" fetchpriority="high" style="background-image: url('assets/sm/p4carouselcover.jpg');">
+
+<div class="hero-overlay" aria-hidden="true"></div>
+
+<a href="portfolio.html" class="back-btn" aria-label="Back to gallery">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  Gallery
+</a>
+
+<div class="hero-title-block">
+  <span class="hero-eyebrow">Architecture &middot; August &ndash; December 2026</span>
+  <h1 class="hero-title">Chimera Co-Living Unit</h1>
+</div>
+
+<div class="scroll-hint" aria-hidden="true">
+  <span class="scroll-hint-text">Scroll</span>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M8 3v10M3 9l5 5 5-5"
+          stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<main class="content-panel">
+  <div class="panel-inner">
+    <div class="project-meta">
+      <div class="meta-item">
+        <span class="meta-label">Class</span>
+        <span class="meta-value">ARCH30106</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">August &ndash; December 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Undergraduate Architect</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Partner</span>
+        <span class="meta-value">Isaac Davis</span>
+      </div>
+    </div>
+
+    <img src="assets/p4-p1-spread.jpg" srcset="assets/sm/p4-p1-spread.jpg 1600w, assets/p4-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="5333" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAoABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDs7vW/FVpeXyQaSLm3SQ/Z2MZ3MvocED8aZqV3rlz4HuJri3mg1PzowixBgfvL90DkDkjr612GZOeDjPA4pRv289c0AedWU/iv+2tJi1g3SW5uVPAABAB4dl6/Q0V6Pg5HX8aKAGyF/wCAHH4UNllAOfqDXh2rapPqOp6yjMypHviEaZOcSZz9eK7b4UyeZo18q28sLK6jMikFjg880Adz2wrk84+lFJGj+YPMVSAPvD1ooA8K1jSL6XU717PT7yR2uZT/AKtwQCx5HrXoXwx02/06z1BtQt5YTK8ZRXJOQFPPP8qKKAO4VsnG0j60UUUAf//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+  </div>
+
+  <!-- MODEL PHOTOS — test layout (Nov 26, 2026). The captions are placeholders: edit freely.
+       In a row, --r on each figure is the photo's width ÷ height. -->
+  <section class="model-photos" aria-labelledby="modelTitle">
+    <div class="ps-head">
+      <p class="section-label">Model</p>
+      <h2 class="section-heading" id="modelTitle">Physical Model</h2>
+    </div>
+
+    <div class="photo-set">
+      <figure class="ps-full">
+        <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyGEM8qKSAGYDmvQl0bSbeHy4bUx3JQ8yRmRw2OoB964vSpbe2uhLc2/nheVXdjB9a62Tx1FPdmeexzJtCZBB4Gcdvc1yV3K/unTQjG15HHarpdxpd15U7hiw3KQeSPcdqKv8AiTUjqmoeYUCrGNi+uKK3hJuKctzGaSk0tj//2Q==');" class="ph ph-wait" src="assets/p4-model-solid-half.jpg" srcset="assets/sm/p4-model-solid-half.jpg 1600w, assets/p4-model-solid-half.jpg 3200w" sizes="100vw" width="3200" height="1800" loading="lazy" decoding="async" data-full="assets/p4-model-solid-half.jpg" alt="The solid half of the model, cut open in section">
+        <figcaption>The solid half, cut open in section</figcaption>
+      </figure>
+
+      <div class="ps-row">
+        <figure style="--r: 1.778">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDznTrJprpI9gZXOCDWp/Ylv5XmFZAue35VtaJYxLIkjLk5wPatVdGubnUJZHuR9n3/ACx45UAivMnWfNoejCmuXU4afRzHIVXJHuMGiu4vdGks5jJLJHJFISQMfMp/w5ooVdidJXP/2Q==');" class="ph ph-wait" src="assets/p4-model-frame-half.jpg" srcset="assets/sm/p4-model-frame-half.jpg 1600w, assets/p4-model-frame-half.jpg 2048w" sizes="(max-width: 640px) 100vw, 62vw" width="2048" height="1152" loading="lazy" decoding="async" data-full="assets/p4-model-frame-half.jpg" alt="The frame half of the model under its perforated roof">
+          <figcaption>The frame half, under the perforated roof</figcaption>
+        </figure>
+        <figure style="--r: 1">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyzSbOTU9QhtVLKHb55FQtsXuSPSu7s/B+mX0iQRo/lojbnaTbIZAepwCMY6AVm6TYfYfDX2uxmEjTDbK6EgY/usO2OldJ4dvjrdwLkqlqlhh2jhHDZBGeex9O2OtebWqycvd2R6FKlFR97dnBeJNLt9J1qW1tXdo0A+91B7jPf60V1viaGw1CG4urtFtGLfuJC2WkPrj0OBxRW9OrzLUxqUnF6HJ6BrcmiX2/Be1lOJox/wChD3/nXUXviay0X7RHpCJJPOVZsD92jDPPueenSiilOlGU02EKkoxaRxt3dz3s5mupGkkPc9vYDtRRRWqVjNts/9k=');" class="ph ph-wait" src="assets/p4-model-aerial.jpg" srcset="assets/sm/p4-model-aerial.jpg 1600w, assets/p4-model-aerial.jpg 3019w" sizes="(max-width: 640px) 100vw, 36vw" width="3019" height="3019" loading="lazy" decoding="async" data-full="assets/p4-model-aerial.jpg" alt="Looking down into the model: bedrooms, stair and dining">
+          <figcaption>From above: bedrooms, stair and dining</figcaption>
+        </figure>
+      </div>
+
+      <div class="ps-row">
+        <figure style="--r: 1.5">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDIsFiRIbG1t90a8DzApHf5j9evTviprMk3YghtUWbyTKMqFwOMZOOp4/Wr2nYhheR5S/J+9wzDt1555Pf7wwauaSs12D5kCYlY+YTwR6jP14/4DmvFlLc9qKtYpeRu0WfUpZY0WGF38s5O7GO/sRRW9ZRTQQXEM1ov2ZY2kAch1PH6Z4474opwnFfErinGpL4Wf//Z');" class="ph ph-wait" src="assets/p4-model-roof-layers.jpg" srcset="assets/sm/p4-model-roof-layers.jpg 1600w, assets/p4-model-roof-layers.jpg 3200w" sizes="(max-width: 640px) 100vw, 46vw" width="3200" height="2133" loading="lazy" decoding="async" data-full="assets/p4-model-roof-layers.jpg" alt="Close-up of the nested perforated roof layers">
+          <figcaption>Nested perforated roof layers</figcaption>
+        </figure>
+        <figure style="--r: 1.781">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBlrLNJYqLjk/8APQLt3fhnr9KyfEknlwWu+XJHmfM3vjHWo2uJkurSGJlXzSwLFckADPFM8VspSyDpuVtwIJ+lealqem5e6ylYzJHZjdMqPuJOTyRj/wCtRWfck2SRxoS0fBCntwTRVcnNqT7Tl0P/2Q==');" class="ph ph-wait" src="assets/p4-model-roof-junction.jpg" srcset="assets/sm/p4-model-roof-junction.jpg 1600w, assets/p4-model-roof-junction.jpg 2048w" sizes="(max-width: 640px) 100vw, 54vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-roof-junction.jpg" alt="Where the white roofs meet the perforated screen">
+          <figcaption>Where the two roofs meet</figcaption>
+        </figure>
+      </div>
+
+      <div class="ps-row">
+        <figure style="--r: 1.781">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDB1Ai3itZFkwqyCMoV3Kw9WHU8D9ap6hBGs7S20MXkPDIxmQAc4PygjsRisC31O4N1ud9w3CQj1IUgfpVexnm+0lfNfaY3GM8Y2muGNFrqd0q6l0NSytVS20542MUkk5DFWIyq84/H+goqPTJcppo2jDSSP9CMCisq17/13NaNrf12P//Z');" class="ph ph-wait" src="assets/p4-model-interior-frame.jpg" srcset="assets/sm/p4-model-interior-frame.jpg 1600w, assets/p4-model-interior-frame.jpg 2048w" sizes="(max-width: 640px) 100vw, 33vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-interior-frame.jpg" alt="Eye level inside the frame, with the roof's shadows on the floor">
+          <figcaption>Inside the frame</figcaption>
+        </figure>
+        <figure style="--r: 1.781">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDOgu1cjmqOra8dPuhAqks6BkbAwDz1qtBIdqn2rI8QS7tQQsoJEPBz7mvMhTTlqepUqNRujcCDUtMtLh44xcyFWaRBt2jPJ4oqKxlK6Zbgdo1/lRRqtB2T1P/Z');" class="ph ph-wait" src="assets/p4-model-doorway.jpg" srcset="assets/sm/p4-model-doorway.jpg 1600w, assets/p4-model-doorway.jpg 2048w" sizes="(max-width: 640px) 100vw, 33vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-doorway.jpg" alt="Eye level through a doorway in the solid half">
+          <figcaption>Through the doorway</figcaption>
+        </figure>
+        <figure style="--r: 1.781">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDFh8pGnlmsZLny0/drvKEkZGDjk9P1q8zXLeSLDw5C7OgY743cKfTk+57VWXV/sD3DRRHzIELht/XAPtU9/qt9d+HtOuoru4ge6cbtshPBB4rylfqeq2uhMNP8UqryW+ladZEg7XRIYzz6krmin6D4Rh1O4P268uLl87sysWH4DP8AjRV8yIa7n//Z');" class="ph ph-wait" src="assets/p4-model-looking-up.jpg" srcset="assets/sm/p4-model-looking-up.jpg 1600w, assets/p4-model-looking-up.jpg 2048w" sizes="(max-width: 640px) 100vw, 33vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-looking-up.jpg" alt="Looking up through the frame at the perforated roof">
+          <figcaption>Looking up through the frame</figcaption>
+        </figure>
+      </div>
+
+      <div class="ps-row">
+        <figure style="--r: 1.781">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDynToIpr5VmQtGFJIBxnArpNH0fSdQupIZLcpJjKI0h+YDriuWtLs2c6zBFfHG1uhzWtZ+K5rF/MhsrMTf89CpJ/nXPUjN/CdFKUF8X5C+L9Jt9IvoIrWPYrxbiMk5Ocd6Kpa1rdxrlxHNdJGrRrsGwEcZz3NFa001FKW5nUcXJuOx/9k=');" class="ph ph-wait" src="assets/p4-model-base-top.jpg" srcset="assets/sm/p4-model-base-top.jpg 1600w, assets/p4-model-base-top.jpg 2048w" sizes="(max-width: 640px) 100vw, 50vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-base-top.jpg" alt="The base from above, with the electronics under clear acrylic">
+          <figcaption>The base, with the electronics under clear acrylic</figcaption>
+        </figure>
+        <figure style="--r: 1.778">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDL+GWyXS51kjQ/6T3H+yKmk8W3cBnJi0tljdlUZHJB6deuMHFYPgjXU0uKWOWNijvu+Qe2O5q7Jb2d5AyT312dyjkW0YOQc7vvdev515koR9pLmPRjJqnHlLPxSKppumFY0BaVmO0cfdH+NFQeP76PVbTTltt6eUzFjIo54A7H2orfDaU1fzOfEJuoz//Z');" class="ph ph-wait" src="assets/p4-model-base-underside.jpg" srcset="assets/sm/p4-model-base-underside.jpg 1600w, assets/p4-model-base-underside.jpg 3200w" sizes="(max-width: 640px) 100vw, 50vw" width="3200" height="1800" loading="lazy" decoding="async" data-full="assets/p4-model-base-underside.jpg" alt="The underside of the base: the control board and motors">
+          <figcaption>Underneath: the control board and motors</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- full-screen view of one model photo (filled in by the script) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" inert>
+    <button class="lb-btn lb-close" type="button" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <img alt="">
+    <p class="lb-caption"></p>
+  </div>
+
+  <!-- Previous project (the oldest leads back to the most recent) -->
+  <section class="prev-project" aria-label="Previous project">
+    <a class="prev-link" href="civil-culinary-center.html">
+      <span class="prev-top">
+        <span>Previous project</span>
+        <span class="prev-count">03 / 04</span>
+      </span>
+      <span class="prev-frame">
+        <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAPABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD16+laCzlkjxuVSRn6VwFp421g+IYbOeS3mR49wWGEgk7Se56D616DdwG5tZYg20upUHGcZFcnbeELq31CGVzFIVQxmdWwwGAB1/nQB1lrOLiBZBjng49aKLWD7PbrHxkdcd6KAP/Z');" class="ph ph-wait" src="assets/p3carouselcover.jpg" srcset="assets/sm/p3carouselcover.jpg 1600w, assets/p3carouselcover.jpg 3200w" sizes="(max-width: 1200px) 100vw, 1104px" width="3200" height="2050" loading="lazy" decoding="async" alt="">
+      </span>
+      <span class="prev-bottom">
+        <span class="prev-text">
+          <span class="prev-title">Civil Culinary Center</span>
+          <span class="prev-meta">Interior &middot; January &ndash; May 2026</span>
+        </span>
+        <span class="prev-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M15 9H3M8 4L3 9l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </span>
+    </a>
+  </section>
+
+</main>
+
+<div class="scroll-dot" id="scrollDot" aria-hidden="true"></div>
+
+<script>
+  const PROJECT_INDEX = 3; // position in the gallery carousel
+  const dot        = document.getElementById('scrollDot');
+  const scrollHint = document.querySelector('.scroll-hint');
+  const heroImage  = document.querySelector('.hero-image');
+  const panel      = document.querySelector('.content-panel');
+  const backBtn    = document.querySelector('.back-btn');
+  const DOT_SIZE   = 9;
+  const MARGIN     = 16;
+  let   stopTimer  = null;
+  let   frame      = null;
+  let   panelTop   = 0;
+  let   btnMid     = 0;
+
+  // Layout only changes on resize, so measure once rather than on every scroll event
+  function measure() {
+    panelTop = panel.offsetTop;
+    const r = backBtn.getBoundingClientRect();
+    btnMid = r.top + r.height / 2;
+  }
+
+  function updateDot() {
+    frame = null;
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress  = maxScroll > 0 ? scrollTop / maxScroll : 0;
+    const range     = window.innerHeight - MARGIN * 2 - DOT_SIZE;
+    dot.style.translate = `0 ${progress * range}px`;
+
+    scrollHint.style.opacity = Math.max(0, 1 - scrollTop / 80);
+
+    heroImage.style.opacity = Math.max(0, 1 - scrollTop / (window.innerHeight * 0.9));
+
+    // Gallery button stays readable once the white panel slides under it
+    backBtn.classList.toggle('on-panel', scrollTop + btnMid > panelTop);
+  }
+
+  window.addEventListener('scroll', () => {
+    dot.style.scale = '1 2.4';
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => { dot.style.scale = '1 1'; }, 120);
+    if (!frame) frame = requestAnimationFrame(updateDot);
+  }, { passive: true });
+
+  window.addEventListener('resize', () => { measure(); updateDot(); });
+  measure();
+  updateDot();
+
+  document.querySelectorAll('[data-scroll-target]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('data-scroll-target'));
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + rect.top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // "Top" goes back up to the section buttons, not all the way to the cover image
+  document.querySelectorAll('.back-to-nav').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.scrollTo({ top: panelTop, behavior: 'smooth' });
+    });
+  });
+
+  // Opened from the gallery: going "back" keeps the browser's Back/Forward history in order
+  function cameFromGallery() {
+    try {
+      const ref = new URL(document.referrer);
+      return history.length > 1 && ref.origin === location.origin &&
+        /(^|\/)((portfolio|index)(\.html)?)?$/.test(ref.pathname);
+    } catch (e) { return false; }
+  }
+
+  backBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const dest = this.getAttribute('href');
+    sessionStorage.setItem('returnFromProject', JSON.stringify({ index: PROJECT_INDEX }));
+    // the gallery is dark at night, so slide away onto dark rather than flashing white
+    document.documentElement.style.background = document.documentElement.classList.contains('night') ? '#111111' : '#ffffff';
+    document.body.style.transform  = 'translateY(0px)';
+    document.body.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 1, 1)';
+    void document.body.offsetHeight;
+    document.body.style.transform  = 'translateY(100vh)';
+    setTimeout(() => {
+      if (cameFromGallery()) history.back();
+      else window.location.href = dest;
+    }, 520);
+  });
+
+  // Returning with the browser's Forward button: undo the slide-away
+  window.addEventListener('pageshow', function(e) {
+    if (!e.persisted) return;
+    document.body.style.transition = '';
+    document.body.style.transform  = '';
+    document.documentElement.style.background = '';
+    measure();
+    updateDot();
+  });
+
+  // Images: each blurred placeholder sharpens into its photo once that has loaded…
+  function reveal(img) {
+    const show = () => {
+      img.classList.add('ph-in');
+      img.classList.remove('ph-wait');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        img.classList.remove('ph-in');
+        img.classList.add('ph-done');
+        setTimeout(() => img.classList.remove('ph', 'ph-done'), 700);
+      }));
+    };
+    if (img.decode) img.decode().then(show, show);
+    else show();
+  }
+
+  document.querySelectorAll('img.ph').forEach(function(img) {
+    if (img.complete) {
+      img.classList.remove('ph', 'ph-wait'); // already cached: show it straight away
+    } else {
+      img.addEventListener('load', () => reveal(img), { once: true });
+      img.addEventListener('error', () => img.classList.remove('ph', 'ph-wait'), { once: true });
+    }
+  });
+
+  // …and once the top of the page is in, the rest load in page order (two at a time),
+  // instead of waiting until you've nearly scrolled to them
+  window.addEventListener('load', function() {
+    const queue = [...document.querySelectorAll('img[loading="lazy"]')].filter(img => !img.complete);
+    let active = 0;
+    (function pump() {
+      while (active < 2 && queue.length) {
+        const img = queue.shift();
+        if (img.complete) continue;
+        active++;
+        const next = () => { active--; pump(); };
+        img.addEventListener('load', next, { once: true });
+        img.addEventListener('error', next, { once: true });
+        img.loading = 'eager';
+      }
+    })();
+  });
+
+  // Previous project: its picture grows from the card to the full screen, then that page
+  // opens on the same picture. (A modified click, e.g. to open a new tab, works as normal.)
+  (function () {
+    const link = document.querySelector('.prev-link');
+    if (!link) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    link.addEventListener('click', function (e) {
+      if (reduceMotion || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const frame = link.querySelector('.prev-frame');
+      const img   = frame.querySelector('img');
+      const r     = frame.getBoundingClientRect();
+      const grow  = document.createElement('img');
+      grow.className = 'prev-expand';
+      grow.alt = '';
+      grow.src = img.currentSrc || img.src;
+      grow.style.top    = r.top + 'px';
+      grow.style.left   = r.left + 'px';
+      grow.style.width  = r.width + 'px';
+      grow.style.height = r.height + 'px';
+      document.body.appendChild(grow);
+      void grow.offsetWidth;
+      grow.style.top = '0px';
+      grow.style.left = '0px';
+      grow.style.width = '100vw';
+      grow.style.height = '100vh';
+      grow.style.borderRadius = '0px';
+      setTimeout(function () { window.location.href = link.href; }, 680);
+    });
+
+    // Coming back with the browser's Back button: clear the grown picture away
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) document.querySelectorAll('.prev-expand').forEach(function (n) { n.remove(); });
+    });
+  })();
+
+  // Model photos: click (or Enter) opens one full screen; the arrows (buttons or keys) step
+  // through them, and Esc, the close button or a click on the dark backdrop closes it.
+  (function () {
+    const photos = [...document.querySelectorAll('.photo-set img')];
+    const box    = document.getElementById('lightbox');
+    if (!photos.length || !box) return;
+    const big = box.querySelector('img');
+    const cap = box.querySelector('.lb-caption');
+    let at = 0;
+    let opener = null;
+
+    function show(i) {
+      at = (i + photos.length) % photos.length;
+      const img = photos[at];
+      big.src = img.dataset.full || img.currentSrc || img.src;
+      big.alt = img.alt;
+      const fc = img.closest('figure').querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+    }
+
+    function open(i) {
+      opener = document.activeElement;
+      show(i);
+      box.classList.add('is-open');
+      box.inert = false;
+      document.documentElement.style.overflow = 'hidden'; // the page stays put underneath
+      box.querySelector('.lb-close').focus({ preventScroll: true });
+    }
+
+    function close() {
+      box.classList.remove('is-open');
+      box.inert = true;
+      document.documentElement.style.overflow = '';
+      if (opener) opener.focus({ preventScroll: true });
+    }
+
+    photos.forEach(function (img, i) {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.addEventListener('click', function () { open(i); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
+    });
+
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.querySelector('.lb-prev').addEventListener('click', function () { show(at - 1); });
+    box.querySelector('.lb-next').addEventListener('click', function () { show(at + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft')  show(at - 1);
+      else if (e.key === 'ArrowRight') show(at + 1);
+    });
+  })();
+</script>
+
+</body>
+</html>

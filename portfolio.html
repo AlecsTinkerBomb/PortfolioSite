@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>Alec Wright — Architecture Portfolio</title>
+  <meta name="description" content="Architecture portfolio of Alec Wright, an undergraduate student at the Fay Jones School of Architecture and Design, University of Arkansas.">
+  <!-- Link previews (LinkedIn, iMessage, Slack…): these need full URLs, so they point at the live site -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alec Wright">
+  <meta property="og:title" content="Alec Wright — Architecture Portfolio">
+  <meta property="og:description" content="Studio work from the Fay Jones School of Architecture and Design, University of Arkansas.">
+  <meta property="og:url" content="https://alecportfolio.aleccwright2.workers.dev/">
+  <meta property="og:image" content="https://alecportfolio.aleccwright2.workers.dev/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chimera Co-Living Unit model by Alec Wright">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/logo.png" type="image/png">
   <script>try{var d=document.documentElement,q=new URLSearchParams(location.search).get('mode');if(q==='auto')sessionStorage.removeItem('mode');else if(q==='night'||q==='day')sessionStorage.setItem('mode',q);var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))d.classList.add('night');}catch(e){}</script>
   <script>try{var st=history.state,d=document.documentElement;if(sessionStorage.getItem('returnFromProject')||(st&&st.hub!=null)||sessionStorage.getItem('introSeen')){d.style.opacity='0';d.classList.add('intro-done');}}catch(e){}</script>
@@ -11,14 +23,16 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <!-- Everything the intro needs, fetched first: the skyline and the three gallery covers -->
+  <!-- Everything the intro needs, fetched first: the skyline and the gallery covers -->
   <link rel="preload" as="image" href="assets/cityskyline2.png" fetchpriority="high">
   <link rel="preload" as="image" href="assets/sm/p1carouselcover.jpg" imagesrcset="assets/sm/p1carouselcover.jpg 1600w, assets/p1carouselcover.jpg 3200w" imagesizes="(max-width: 639px) 225px, 480px">
   <link rel="preload" as="image" href="assets/p2carouselcover.jpeg">
   <link rel="preload" as="image" href="assets/sm/p3carouselcover.jpg" imagesrcset="assets/sm/p3carouselcover.jpg 1600w, assets/p3carouselcover.jpg 3200w" imagesizes="(max-width: 639px) 225px, 480px">
+  <link rel="preload" as="image" href="assets/sm/p4carouselcover.jpg" imagesrcset="assets/sm/p4carouselcover.jpg 1600w, assets/p4carouselcover.jpg 3200w" imagesizes="(max-width: 639px) 225px, 480px">
   <link rel="prefetch" href="monte-ne-artists-retreat.html">
   <link rel="prefetch" href="fayetteville-art-hall.html">
   <link rel="prefetch" href="civil-culinary-center.html">
+  <link rel="prefetch" href="chimera-co-living-unit.html">
   <style>
     :root {
       --text-sm:   0.8125rem;
@@ -358,161 +372,33 @@
       pointer-events: none;
     }
 
-    /* ─── INFO PAGE ─── */
-    #info {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 64px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      opacity: 0;
-      pointer-events: none;
+    /* A project whose images aren't in yet: a plain card with its name, not clickable */
+    .c-card--pending {
+      cursor: inherit;
+      background: linear-gradient(135deg, #2b2926 0%, #171614 100%);
     }
 
-    /* Centered when it fits; top-aligned and scrollable when taller than the screen */
-    #info > .info-zone:first-of-type { margin-top: auto; }
-    #info > .info-zone:last-of-type  { margin-bottom: auto; }
-
-    .info-up {
-      position: absolute;
-      top: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #ffffff;
-      padding: 8px 12px;
-      font-family: var(--font-ui);
-      z-index: 10;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .info-up-text {
-      font-size: var(--text-sm);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .info-up svg {
-      animation: bob-up 2s ease-in-out infinite;
-    }
-
-    @keyframes bob-up {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-4px); }
-    }
-
-    /* ─── INFO ZONES ─── */
-    .info-zone {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Zone 1 — Bio block */
-    .info-bio-block {
-      display: flex;
-      flex-direction: row;
-      align-items: stretch;
-      gap: 96px;
-      width: auto;
-    }
-
-    .info-bio-left {
-      width: 33vw;
-      max-width: 420px;
-      background: #1a1917;
-      border-radius: 12px;
-      padding: 32px;
-      overflow: hidden;
-    }
-
-    .info-bio-right {
-      width: 33vw;
-      max-width: 420px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    .info-bio-right img {
+    .c-soon {
       display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 12px;
-    }
-
-    .info-bio-name {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      font-weight: 400;
-      color: #e8e5df;
-      margin-bottom: 16px;
-    }
-
-    .info-bio-body {
+      margin-top: 6px;
       font-family: var(--font-ui);
-      font-size: var(--text-sm);
-      color: #e8e5df;
-      line-height: 1.75;
-      margin-bottom: 12px;
-      opacity: 0.8;
-    }
-
-    .info-bio-body:last-child { margin-bottom: 0; }
-
-    /* Zone 2 — Contact */
-    .info-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .info-contact-eyebrow {
-      font-family: var(--font-ui);
-      font-size: var(--text-sm);
-      letter-spacing: 0.13em;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #e8e5df;
-      opacity: 0.36;
-      margin-bottom: 16px;
+      color: rgba(255,255,255,0.55);
     }
 
-    .info-links {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    /* A card turned away from the viewer shows its back, where everything reads mirror-image:
+       updateRing() flips it so the side cards face the right way, a little shaded */
+    .c-card.is-back { transform: scaleX(-1); }
+    .c-card.is-back::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(0,0,0,0.16);
+      pointer-events: none;
     }
-
-    .info-link {
-      font-family: var(--font-ui);
-      font-size: var(--text-base);
-      color: #e8e5df;
-      text-decoration: none;
-      opacity: 0.65;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: opacity 0.2s ease;
-    }
-
-    .info-link:hover { opacity: 1; }
 
     /* ─── CAROUSEL HINT ─── */
     .carousel-hint {
@@ -529,16 +415,90 @@
       opacity: 0;
     }
 
-    /* ─── CONTACT — tab in the bottom-right corner that grows into a message panel ─── */
-    .contact-tab {
+    /* ─── CAROUSEL CAPTION — the front project's number, name and semester, above its card ─── */
+    .carousel-caption {
+      position: absolute;
+      /* left / bottom are set by placeCaption() to sit on the front card's top-left corner */
+      left: 50%;
+      bottom: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: #111111;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .cc-count {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.45;
+    }
+
+    .cc-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .cc-meta {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* ─── IDENTITY — who this is, top-left, opposite the logo ─── */
+    .site-id {
+      position: fixed;
+      top: 34px;
+      left: 36px;
+      z-index: 60;
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      line-height: 1.7;
+      text-transform: uppercase;
+      color: rgba(17,17,17,0.55);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .site-id.is-ready { opacity: 1; }
+    .site-id strong { display: block; font-weight: 500; color: #111111; }
+
+    /* ─── CORNER TABS — night switch, About and Contact, bottom right.
+           About and Contact each grow into a panel. ─── */
+    .corner-tabs {
       position: fixed;
       right: 24px;
       bottom: 24px;
       z-index: 70;
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    /* hidden during the intro, appears with the gallery; hidden again while a panel is open */
+    .corner-tabs.is-ready { opacity: 1; pointer-events: auto; transform: none; }
+    .panel-open .corner-tabs { opacity: 0; pointer-events: none; }
+
+    .corner-tab {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 9px;
-      padding: 11px 18px;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 18px;
       border: 1px solid rgba(255,255,255,0.10);
       border-radius: 999px;
       background: rgba(15,15,15,0.78);
@@ -550,20 +510,18 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
-    /* hidden during the intro, appears with the gallery */
-    .contact-tab.is-ready { opacity: 1; pointer-events: auto; transform: none; }
-    .contact-tab:hover { background: rgba(15,15,15,0.92); }
-    .contact-open .contact-tab { opacity: 0; pointer-events: none; }
+    .corner-tab:hover { background: rgba(15,15,15,0.92); }
+    .corner-tab--icon { padding: 0; }
 
-    .contact-panel {
-      --tab-w: 130px;
-      --tab-h: 42px;
+    /* the switch shows a moon by day and a sun at night */
+    .mode-sun { display: none; }
+    .night .mode-sun { display: block; }
+    .night .mode-moon { display: none; }
+
+    .tab-panel {
       position: fixed;
       right: 24px;
       bottom: 24px;
@@ -578,21 +536,52 @@
       color: #e8e5df;
       box-shadow: 0 24px 60px rgba(0,0,0,0.28);
       visibility: hidden;
-      /* starts clipped to the tab's size in the corner, so the tab appears to grow into the panel */
-      clip-path: inset(calc(100% - var(--tab-h)) 0 0 calc(100% - var(--tab-w)) round 21px);
+      /* starts clipped to its tab (the --c* insets are measured when it opens),
+         so the tab appears to grow into the panel */
+      clip-path: inset(var(--ct, calc(100% - 42px)) var(--cr, 0px) var(--cb, 0px) var(--cl, calc(100% - 130px)) round 21px);
       transition: clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.45s;
     }
 
-    .contact-open .contact-panel {
+    .tab-panel.is-open {
       visibility: visible;
       clip-path: inset(0 0 0 0 round 18px);
       transition: clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
     }
 
-    .contact-panel > * { opacity: 0; transition: opacity 0.2s ease; }
-    .contact-open .contact-panel > * { opacity: 1; transition: opacity 0.3s ease 0.15s; }
+    .tab-panel > * { opacity: 0; transition: opacity 0.2s ease; }
+    .tab-panel.is-open > * { opacity: 1; transition: opacity 0.3s ease 0.15s; }
 
-    .contact-close {
+    .about-panel { width: min(420px, calc(100vw - 32px)); }
+
+    .about-photo {
+      display: block;
+      width: 100%;
+      height: auto; /* the crop comes from aspect-ratio, not the image's own height */
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 40%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      background: #0d0d0d;
+    }
+
+    .about-role {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      line-height: 1.6;
+      text-transform: uppercase;
+      color: rgba(232,229,223,0.55);
+      margin-bottom: 18px;
+    }
+
+    .about-body {
+      font-size: var(--text-sm);
+      line-height: 1.75;
+      color: rgba(232,229,223,0.8);
+      margin-bottom: 12px;
+    }
+
+    .tab-close {
       position: absolute;
       top: 14px;
       right: 14px;
@@ -609,7 +598,7 @@
       transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .contact-close:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+    .tab-close:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
 
     .contact-title {
       font-family: var(--font-display);
@@ -732,22 +721,35 @@
     .contact-links a:hover { color: #e8e5df; }
 
     @media (max-width: 600px) {
-      .contact-tab       { right: 16px; bottom: 16px; padding: 11px; }
-      .contact-tab-label { display: none; }
-      .contact-panel     { right: 12px; bottom: 12px; width: calc(100vw - 24px); max-height: calc(100vh - 24px); padding: 24px 20px; }
+      .corner-tabs     { right: 16px; bottom: 16px; flex-direction: column; } /* stacked, clear of the title */
+      .corner-tab      { padding: 0; }
+      .corner-tab span { display: none; }
+      .tab-panel       { right: 12px; bottom: 12px; width: calc(100vw - 24px); max-height: calc(100vh - 24px); padding: 24px 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .contact-panel, .contact-open .contact-panel { transition: none; }
+      .tab-panel, .tab-panel.is-open { transition: none; }
     }
 
-    /* ─── NIGHT — 8 PM to 6 AM on the visitor's clock: the gallery stays dark, stars come out ─── */
+    /* ─── NIGHT — 8 PM to 6 AM on the visitor's clock (or the switch): the gallery stays dark, stars come out ─── */
     html.night { background: #111111; }
     .night .site-logo { filter: invert(1); }
     .night .c-card { border-color: rgba(255,255,255,0.08); }
-    .night .contact-tab { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
-    .night .contact-tab:hover { background: rgba(255,255,255,0.14); }
-    .night .contact-panel { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+    .night .c-card--pending { background: linear-gradient(135deg, #34312d 0%, #1d1c1a 100%); }
+    .night .corner-tab { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
+    .night .corner-tab:hover { background: rgba(255,255,255,0.14); }
+    .night .tab-panel { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+    .night .carousel-caption { color: #e8e5df; }
+    .night .site-id { color: rgba(232,229,223,0.5); }
+    .night .site-id strong { color: #e8e5df; }
+
+    /* Flipping the switch eases between day and night instead of jumping */
+    .mode-switching #bgLayer      { transition: background-color 0.7s ease; }
+    .mode-switching #scrollCanvas { transition: filter 0.7s ease; }
+    .mode-switching .site-logo    { transition: filter 0.7s ease; }
+    .mode-switching .carousel-caption,
+    .mode-switching .site-id,
+    .mode-switching .site-id strong { transition: color 0.7s ease, opacity 0.6s ease; }
 
     .entry-stars {
       position: absolute;
@@ -779,25 +781,10 @@
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 600px) {
-      .info-bio-block { width: 92vw; flex-direction: column; height: auto; }
-      .info-bio-left  { width: 100%; border-radius: 12px; }
-      .info-bio-right { display: none; }
-      .info-up        { display: none; }
-      .info-zone      { height: auto; padding: 32px 0; }
       .site-logo      { height: 36px; top: 32px; right: 20px; }
+      .site-id        { top: 30px; left: 20px; font-size: 0.6rem; letter-spacing: 0.12em; }
       .entry-skyline  { width: 170%; left: -35%; height: auto; }
       .carousel-hint  { bottom: 24vh; } /* clear of the title along the bottom */
-    }
-
-    /* ─── REDUCED MOTION ─── */
-    @media (prefers-reduced-motion: reduce) {
-      .info-up svg {
-        animation: none;
-      }
-      .info-link,
-      .info-up {
-        transition: none;
-      }
     }
   </style>
 </head>
@@ -805,6 +792,9 @@
 
 <!-- Global logo — fixed, always visible -->
 <img class="site-logo" src="assets/logo.png" alt="AW Design" />
+
+<!-- Who this is — top-left, appears with the gallery -->
+<p class="site-id" id="siteId"><strong>Architecture Student</strong>Fay Jones School &middot; University of Arkansas</p>
 
 <!-- Shared background underlay — color driven by applyIntroState -->
 <div id="bgLayer"></div>
@@ -852,6 +842,13 @@
     <div class="carousel-ring" id="carouselRing"></div>
   </div>
 
+  <!-- The front project's number, name and semester (each card's own label says the same to screen readers) -->
+  <div class="carousel-caption" id="carouselCaption" aria-hidden="true">
+    <span class="cc-count" id="ccCount"></span>
+    <span class="cc-name" id="ccName"></span>
+    <span class="cc-meta" id="ccMeta"></span>
+  </div>
+
   <div class="carousel-hint" id="carouselHint">
     <svg width="64" height="64" viewBox="0 0 32 32" fill="none"
          aria-hidden="true">
@@ -867,80 +864,77 @@
 </section>
 
 <!-- ══════════════════════════════════════════
-     INFO PAGE
+     CORNER TABS — night switch, About, Contact. About and Contact grow into panels.
 ══════════════════════════════════════════ -->
-<!-- About page: on the backburner for now (hidden). The navigation that led here is on master. -->
-<section id="info" aria-label="About and contact" hidden>
-  <button class="info-up" id="infoUp" aria-label="Return to gallery">
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M9 14.5v-11M9 3.5l-4.5 4.5M9 3.5l4.5 4.5"
-            stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<div class="corner-tabs" id="cornerTabs">
+  <button class="corner-tab corner-tab--icon" id="modeToggle" type="button" aria-label="Switch to night mode">
+    <svg class="mode-moon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+      <path d="M12.6 9.4A5.6 5.6 0 0 1 5.6 2.4a5.6 5.6 0 1 0 7 7z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
     </svg>
-    <span class="info-up-text">Back</span>
+    <svg class="mode-sun" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+      <circle cx="7.5" cy="7.5" r="2.6" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M7.5 1v1.6M7.5 12.4V14M1 7.5h1.6M12.4 7.5H14M2.9 2.9l1.1 1.1M11 11l1.1 1.1M2.9 12.1L4 11M11 4l1.1-1.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
   </button>
+  <button class="corner-tab" id="aboutTab" type="button" aria-expanded="false" aria-controls="aboutPanel">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+      <circle cx="7.5" cy="5" r="2.7" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M2.2 13.5c.7-2.6 2.8-4.1 5.3-4.1s4.6 1.5 5.3 4.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span>About</span>
+  </button>
+  <button class="corner-tab" id="contactTab" type="button" aria-expanded="false" aria-controls="contactPanel">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+      <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span>Contact</span>
+  </button>
+</div>
 
-  <!-- Zone 1 — Bio Block -->
-  <div class="info-zone">
-    <div class="info-bio-block">
-      <div class="info-bio-left">
-
-        <p class="info-bio-body">My name is Alec Wright, an undergraduate architecture student at the Fay Jones School of Architecture and Design, University of Arkansas.</p>
-        <p class="info-bio-body">I'm drawn to the idea that buildings are one of the few things humans make that outlast them. Since childhood, I've been pulled toward creating and building, taking something imagined and making it real. Architecture, to me, is the discipline where craft, detail, and meaning come together, and it's what I'm constantly pushing myself to get better at.</p>
-        <p class="info-bio-body">My work spans digital modeling, visualization, and design documentation built with Rhino 8, Revit, Lumion, Enscape, and the Adobe Creative Suite. This site documents my work as I move through the program, a running record of how my thinking and skills evolve.</p>
-      </div>
-      <div class="info-bio-right">
-        <img src="assets/aboutme2.jpg" alt="Alec Wright" width="1200" height="1800" loading="lazy" decoding="async" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Zone 2 — Contact -->
-  <div class="info-zone">
-    <div class="info-contact">
-      <p class="info-contact-eyebrow">Contact</p>
-      <div class="info-links">
-        <a href="mailto:aleccwright@gmail.com" class="info-link">
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-          aleccwright@gmail.com
-        </a>
-        <a href="https://www.instagram.com/alec_c_wright/" class="info-link" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.2"/>
-            <circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2"/>
-            <circle cx="11.2" cy="3.8" r="0.75" fill="currentColor"/>
-          </svg>
-          @alec_c_wright
-        </a>
-        <a href="https://www.linkedin.com/in/alec-wright18/" class="info-link" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M4 6.5v4.5M4 4.5v.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M7.5 11V8.5c0-1.1.9-2 2-2s2 .9 2 2V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M7.5 6.5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
-          LinkedIn
-        </a>
-      </div>
-    </div>
+<!-- ABOUT -->
+<section class="tab-panel about-panel" id="aboutPanel" role="dialog" aria-labelledby="aboutTitle" inert>
+  <button class="tab-close" type="button" aria-label="Close">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <img class="about-photo" src="assets/aboutme2.jpg" alt="Alec Wright" width="1200" height="1800" loading="lazy" decoding="async">
+  <h2 class="contact-title" id="aboutTitle">Alec Wright</h2>
+  <p class="about-role">Architecture student &middot; Fay Jones School of Architecture and Design, University of Arkansas</p>
+  <p class="about-body">I'm drawn to the idea that buildings are one of the few things humans make that outlast them. Since childhood, I've been pulled toward creating and building, taking something imagined and making it real. Architecture, to me, is the discipline where craft, detail, and meaning come together, and it's what I'm constantly pushing myself to get better at.</p>
+  <p class="about-body">My work spans digital modeling, visualization, and design documentation built with Rhino 8, Revit, Lumion, Enscape, and the Adobe Creative Suite. This site documents my work as I move through the program, a running record of how my thinking and skills evolve.</p>
+  <div class="contact-links">
+    <a href="mailto:aleccwright@gmail.com">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      aleccwright@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/alec-wright18/" target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M4 6.5v4.5M4 4.5v.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M7.5 11V8.5c0-1.1.9-2 2-2s2 .9 2 2V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M7.5 6.5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      LinkedIn
+    </a>
+    <a href="https://www.instagram.com/alec_c_wright/" target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="11.2" cy="3.8" r="0.75" fill="currentColor"/>
+      </svg>
+      @alec_c_wright
+    </a>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════
-     CONTACT — tab + message panel (sent with Web3Forms)
-══════════════════════════════════════════ -->
-<button class="contact-tab" id="contactTab" type="button" aria-expanded="false" aria-controls="contactPanel">
-  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-    <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-    <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-  </svg>
-  <span class="contact-tab-label">Contact</span>
-</button>
-
-<section class="contact-panel" id="contactPanel" role="dialog" aria-labelledby="contactTitle" inert>
-  <button class="contact-close" id="contactClose" type="button" aria-label="Close">
+<!-- CONTACT — message panel (sent with Web3Forms) -->
+<section class="tab-panel" id="contactPanel" role="dialog" aria-labelledby="contactTitle" inert>
+  <button class="tab-close" type="button" aria-label="Close">
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
       <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
@@ -1079,10 +1073,15 @@
 // DATA
 // ────────────────────────────────────────────────────────────
 // coverSm is the 1600px copy in assets/sm — all the carousel card needs.
+// recent: the card the gallery lands on, marked "Most Recent".
+// A project without a cover yet shows as a plain "Coming soon" card that doesn't open;
+// give it cover (+ coverSm) and url once its images and page are ready.
+// New projects go on the end, so the project pages' PROJECT_INDEX values stay right.
 const PROJECTS = [
-  { name: 'Monte Ne Artists Retreat', seed: 'arch1',     cover: 'assets/p1carouselcover.jpg',  coverSm: 'assets/sm/p1carouselcover.jpg', type: 'Architecture', year: 'January – May 2025', url: 'monte-ne-artists-retreat.html' },
-  { name: 'Fayetteville Art Hall',    seed: 'build2',    cover: 'assets/p2carouselcover.jpeg', type: 'Urban Design',  year: '2025', url: 'fayetteville-art-hall.html' },
-  { name: 'Civil Culinary Center',    seed: 'design3',   cover: 'assets/p3carouselcover.jpg',  coverSm: 'assets/sm/p3carouselcover.jpg', type: 'Interior',      year: '2023', url: 'civil-culinary-center.html' },
+  { name: 'Monte Ne Artists Retreat', cover: 'assets/p1carouselcover.jpg',  coverSm: 'assets/sm/p1carouselcover.jpg', type: 'Architecture', year: 'January – May 2025', url: 'monte-ne-artists-retreat.html' },
+  { name: 'Fayetteville Art Hall',    cover: 'assets/p2carouselcover.jpeg', type: 'Urban Design',  year: 'January – May 2025', url: 'fayetteville-art-hall.html' },
+  { name: 'Civil Culinary Center',    cover: 'assets/p3carouselcover.jpg',  coverSm: 'assets/sm/p3carouselcover.jpg', type: 'Interior',      year: 'January – May 2026', url: 'civil-culinary-center.html' },
+  { name: 'Chimera Co-Living Unit',   cover: 'assets/p4carouselcover.jpg',  coverSm: 'assets/sm/p4carouselcover.jpg', type: 'Architecture', year: 'August – December 2026', url: 'chimera-co-living-unit.html', recent: true },
 ];
 
 // ────────────────────────────────────────────────────────────
@@ -1090,7 +1089,8 @@ const PROJECTS = [
 // ────────────────────────────────────────────────────────────
 const CARD_COUNT = PROJECTS.length;
 const CARD_STEP  = 360 / CARD_COUNT;
-const HOME_ANGLE = 2 * CARD_STEP; // the first reveal lands on Project Three
+const HOME_INDEX = Math.max(0, PROJECTS.findIndex(p => p.recent)); // the first reveal lands on the Most Recent project
+const HOME_ANGLE = HOME_INDEX * CARD_STEP;
 
 // ────────────────────────────────────────────────────────────
 // STATE
@@ -1125,6 +1125,7 @@ const pState = PROJECTS.map(() => ({
   glowOn: false,
   front: null,
   sat: null,
+  facing: null, // false while the card is turned away (shows its back)
   rafId: null
 }));
 
@@ -1142,9 +1143,15 @@ const flyersEl      = document.querySelector('.entry-flyers');
 const starsEl       = document.querySelector('.entry-stars');
 const planeEl       = document.getElementById('entryPlane');
 const birdEl        = document.getElementById('entryBird');
+const captionEl     = document.getElementById('carouselCaption');
+const siteIdEl      = document.getElementById('siteId');
+const cornerTabs    = document.getElementById('cornerTabs');
 const outers = [], parts = [];
 
-const REVEAL_SPIN = -120; // ring starts 120° off and arrives at Project Three when fully revealed
+// The ring is viewed through the carousel's CSS perspective (1100px)
+const PERSPECTIVE = parseFloat(getComputedStyle(carouselWrap).perspective) || 1100;
+
+const REVEAL_SPIN = -120; // ring starts 120° off and arrives at the Most Recent project when fully revealed
 
 // ────────────────────────────────────────────────────────────
 // AUDIO
@@ -1203,25 +1210,26 @@ function buildCarousel() {
     const tilt = document.createElement('div');
     tilt.className = 'c-tilt';
 
+    const pending = !proj.cover; // images not in yet
+
     const card = document.createElement('div');
-    card.className = 'c-card';
+    card.className = pending ? 'c-card c-card--pending' : 'c-card';
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `View ${proj.name}`);
+    const details = [proj.type, proj.year].filter(Boolean).join(', ');
+    card.setAttribute('aria-label', pending
+      ? `${proj.name}, coming soon`
+      : `View ${proj.name}${details ? `, ${details}` : ''}`);
 
+    // (a pending card's image never gets a source, so it has no glow and the intro doesn't wait on it)
     const img = document.createElement('img');
-    // Only the stand-in images come from another site (needed to read their colour for the glow);
-    // our own covers stay plain requests so they share the cache with the preload and project pages.
-    if (!proj.cover) img.crossOrigin = 'anonymous';
     img.alt      = proj.name;
     img.decoding = 'async';
     if (proj.coverSm) {
       img.sizes  = '(max-width: 639px) 225px, 480px';
       img.srcset = `${proj.coverSm} 1600w, ${proj.cover} 3200w`;
     }
-    img.src = proj.cover
-      ? proj.cover
-      : `https://picsum.photos/seed/${proj.seed}/960/540`;
+    if (!pending) img.src = proj.cover;
     img.addEventListener('load', () => {
       pState[i].glowColor = null;
       if (view === 'hub' && pState[i].front) glowIn(i);
@@ -1239,27 +1247,39 @@ function buildCarousel() {
     const label = document.createElement('div');
     label.className = 'c-label';
     label.textContent = proj.name;
+    if (pending) {
+      const soon = document.createElement('span');
+      soon.className = 'c-soon';
+      soon.textContent = 'Coming soon';
+      label.appendChild(soon);
+    }
 
-    if (i === 2) {
+    if (proj.recent) {
       const badge = document.createElement('div');
       badge.className = 'c-badge';
       badge.textContent = 'Most Recent';
       card.appendChild(badge);
     }
 
-    card.appendChild(img);
-    card.appendChild(gradient);
+    // A card with a cover is just the picture: its name is in the caption above the ring.
+    // A pending card has no picture, so it keeps its name (and the shade behind it) on the card.
+    if (!pending) card.appendChild(img);
+    if (pending) card.appendChild(gradient);
     card.appendChild(shine);
-    card.appendChild(label);
+    if (pending) card.appendChild(label);
     tilt.appendChild(card);
     scale.appendChild(tilt);
     outer.appendChild(scale);
     carouselRing.appendChild(outer);
 
+    // quickTo can't drive the "scale" shorthand (it silently does nothing), so ease X and Y together
+    const scaleX = gsap.quickTo(scale, 'scaleX', { duration: 0.3, ease: 'power2.out' });
+    const scaleY = gsap.quickTo(scale, 'scaleY', { duration: 0.3, ease: 'power2.out' });
+
     outers.push(outer);
     parts.push({
       outer, scaleEl: scale, tilt, card, img, glow, shadow, shine,
-      scaleTo: gsap.quickTo(scale, 'scale', { duration: 0.3, ease: 'power2.out' }),
+      scaleTo: v => { scaleX(v); scaleY(v); },
     });
 
     // Click / tap: a side card turns to the front, the front card opens
@@ -1281,8 +1301,8 @@ function buildCarousel() {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       if (view !== 'hub') return;
-      if (frontIndex() === i) openProject(proj, card, i);
-      else snapToIndex(i);
+      if (frontIndex() !== i) snapToIndex(i);
+      else if (proj.cover) openProject(proj, card, i);
     });
 
     if (!isTouchDevice) {
@@ -1292,6 +1312,7 @@ function buildCarousel() {
   });
 
   resizeCards();
+  placeCaption();
   updateRing();
 }
 
@@ -1315,6 +1336,7 @@ window.addEventListener('resize', () => {
   if (view === 'hub') gsap.set(scrollTrack, { y: -panDistance() });
   makeStars();
   resizeCards();
+  placeCaption();
   updateRing();
 });
 
@@ -1342,6 +1364,14 @@ function updateRing() {
       pt.scaleEl.style.filter = `saturate(${isFront ? 1.0 : 0.45})`;
     }
 
+    // Through the perspective, a card shows its back once it's turned past about 75°
+    // (it's edge-on to the eye at that moment, so the flip is never seen)
+    const facing = PERSPECTIVE * cos > r;
+    if (s.facing !== facing) {
+      s.facing = facing;
+      pt.card.classList.toggle('is-back', !facing);
+    }
+
     if (view !== 'hub') return;
 
     // Front-card effects only start or stop when a card enters or leaves the front
@@ -1360,6 +1390,53 @@ function updateRing() {
     if (isFront && !s.glowOn) glowIn(i);
     else if (!isFront && s.glowOn) glowOut(i);
   });
+  updateCaption();
+}
+
+// ────────────────────────────────────────────────────────────
+// CAPTION — number, name and semester of the front project, on its card's top-left corner.
+// It swaps (old lines lift away, new ones rise in) as each card reaches the front.
+// ────────────────────────────────────────────────────────────
+const captionLines = [...captionEl.children];
+let captionIdx = -1;
+const pad2 = n => String(n).padStart(2, '0');
+
+function fillCaption(i) {
+  const p = PROJECTS[i];
+  captionIdx = i;
+  captionLines[0].textContent = `${pad2(i + 1)} / ${pad2(CARD_COUNT)}`;
+  captionLines[1].textContent = p.name;
+  captionLines[2].textContent = [p.type, p.year].filter(Boolean).join(' · ');
+}
+
+function updateCaption() {
+  // The intro and the return from a project set the caption to where they're heading instead
+  if (isTransitioning) return;
+  const i = frontIndex();
+  if (i === captionIdx) return;
+  captionIdx = i;
+  if (view !== 'hub' || prefersReducedMotion) {
+    gsap.set(captionLines, { opacity: 1, y: 0, overwrite: true });
+    fillCaption(i);
+    return;
+  }
+  gsap.to(captionLines, {
+    opacity: 0, y: -6, duration: 0.14, ease: 'power1.in', stagger: 0.02, overwrite: true,
+    onComplete: () => {
+      fillCaption(captionIdx);
+      gsap.fromTo(captionLines, { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.05, overwrite: true });
+    },
+  });
+}
+
+// Sits just above the front card's top-left corner (the front card is scaled up 6% and
+// brought forward by the ring's radius, so it looks bigger than its layout size)
+function placeCaption() {
+  const { w, h, r } = cardDims();
+  const k = 1.06 * PERSPECTIVE / (PERSPECTIVE - r);
+  captionEl.style.left   = `calc(50% - ${Math.round(w / 2 * k)}px)`;
+  captionEl.style.bottom = `calc(50% + ${Math.round(h / 2 * k + 18)}px)`;
 }
 
 // ────────────────────────────────────────────────────────────
@@ -1529,7 +1606,7 @@ carouselWrap.addEventListener('touchend', () => {
 // WHEEL — the gallery is the only page, so any scroll turns the carousel
 // ────────────────────────────────────────────────────────────
 window.addEventListener('wheel', (e) => {
-  if (e.target.closest && e.target.closest('.contact-panel')) return; // the contact form scrolls normally
+  if (e.target.closest && e.target.closest('.tab-panel')) return; // the About and Contact panels scroll normally
   e.preventDefault();
   if (view !== 'hub' || isTransitioning || leavingToProject) return;
 
@@ -1563,7 +1640,7 @@ function spinByWheel(dx) {
 // TOUCH — the page itself never scrolls or bounces
 // ────────────────────────────────────────────────────────────
 window.addEventListener('touchmove', (e) => {
-  if (e.target.closest && e.target.closest('.contact-panel')) return; // the contact form scrolls normally
+  if (e.target.closest && e.target.closest('.tab-panel')) return; // the About and Contact panels scroll normally
   if (touchDir !== 'h') e.preventDefault();
 }, { passive: false });
 
@@ -1615,7 +1692,7 @@ function applyIntroState(p) {
   const inert = p < 0.98;
   if (hubEl.inert !== inert) hubEl.inert = inert;
 
-  // Ring spins in, landing on Project Three
+  // Ring spins in, landing on the Most Recent project
   if (view !== 'hub') {
     angle = HOME_ANGLE + REVEAL_SPIN * (1 - p);
     updateRing();
@@ -1626,6 +1703,7 @@ function playIntro(coversReady = Promise.resolve()) {
   try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
   view = 'entry';
   isTransitioning = true;
+  fillCaption(HOME_INDEX); // the caption rises in with the gallery already naming where the ring lands
   outers.forEach(o => { o.style.pointerEvents = 'none'; });
   applyIntroState(0);
 
@@ -1660,8 +1738,14 @@ function arriveAtHub() {
   applyIntroState(1);
   updateRing();
   showCarouselHint();
-  contactTab.classList.add('is-ready');
+  showChrome();
   startFlights();
+}
+
+// The identity line and the corner tabs stay hidden through the intro and appear with the gallery
+function showChrome() {
+  siteIdEl.classList.add('is-ready');
+  cornerTabs.classList.add('is-ready');
 }
 
 // ────────────────────────────────────────────────────────────
@@ -1679,14 +1763,45 @@ function isNightNow() {
   return h >= 20 || h < 6;
 }
 
-// An open page switches over at 8 PM / 6 AM
+// Day ↔ night, easing between the two (the colours and the city's inversion fade across)
+function setNight(on) {
+  night = on;
+  const root = document.documentElement;
+  if (!prefersReducedMotion) {
+    root.classList.add('mode-switching');
+    clearTimeout(setNight.timer);
+    setNight.timer = setTimeout(() => root.classList.remove('mode-switching'), 800);
+  }
+  root.classList.toggle('night', night);
+  applyIntroState(1);
+  makeStars();
+  // replay the stars' fade-in
+  starsEl.style.animation = 'none';
+  void starsEl.offsetWidth;
+  starsEl.style.animation = '';
+  // the front card's glow is softer on the dark background
+  parts.forEach((pt, i) => {
+    if (pState[i].glowOn) gsap.to(pt.glow, { opacity: night ? 0.4 : 0.85, duration: 0.7, overwrite: 'auto' });
+  });
+  updateModeToggle();
+}
+
+// The switch in the corner: the choice lasts for this visit (project pages follow it too)
+const modeToggle = document.getElementById('modeToggle');
+function updateModeToggle() {
+  modeToggle.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode');
+}
+modeToggle.addEventListener('click', () => {
+  try { sessionStorage.setItem('mode', night ? 'day' : 'night'); } catch (e) {}
+  setNight(!night);
+});
+updateModeToggle();
+
+// An open page switches over at 8 PM / 6 AM (unless the switch has been used)
 setInterval(() => {
   const now = isNightNow();
   if (now === night || view !== 'hub' || isTransitioning) return;
-  night = now;
-  document.documentElement.classList.toggle('night', night);
-  applyIntroState(1);
-  makeStars();
+  setNight(now);
 }, 60000);
 
 // Small ASCII stars scattered in the open sky between the hanging skyline and the title,
@@ -1786,7 +1901,7 @@ function startFlights() {
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (view !== 'hub' || isTransitioning || leavingToProject) return;
-  if (e.target.closest && e.target.closest('input, textarea, .contact-panel')) return; // typing in the contact form
+  if (e.target.closest && e.target.closest('input, textarea, .tab-panel')) return; // typing in the contact form, or inside a panel
   const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
   if (!dir) return;
   e.preventDefault();
@@ -2000,45 +2115,81 @@ function showCarouselHint() {
 }
 
 // ────────────────────────────────────────────────────────────
-// CONTACT — the tab grows into a message panel; messages go through
-// Web3Forms straight to my inbox, with the visitor's email as the reply-to
+// PANELS — the About and Contact tabs each grow into a panel (one open at a time)
 // ────────────────────────────────────────────────────────────
 const WEB3FORMS_KEY = '253bc75c-2089-4544-bb7b-912d2bc4812a'; // public by design: it can only deliver to my inbox
-const contactTab    = document.getElementById('contactTab');
-const contactPanel  = document.getElementById('contactPanel');
 const contactForm   = document.getElementById('contactForm');
 const contactSend   = document.getElementById('contactSend');
 const contactStatus = document.getElementById('contactStatus');
 const contactDone   = document.getElementById('contactDone');
 
-function setContactOpen(open) {
-  // the panel's closed shape matches the tab, so opening looks like the tab growing
-  const r = contactTab.getBoundingClientRect();
-  contactPanel.style.setProperty('--tab-w', r.width + 'px');
-  contactPanel.style.setProperty('--tab-h', r.height + 'px');
-  document.documentElement.classList.toggle('contact-open', open);
-  contactTab.setAttribute('aria-expanded', String(open));
-  contactPanel.inert = !open;
-  if (open) {
-    const first = contactDone.hidden ? contactForm.querySelector('[name="name"]') : document.getElementById('contactAgain');
-    setTimeout(() => first.focus({ preventScroll: true }), 300);
-  } else {
-    contactTab.focus({ preventScroll: true });
+const PANELS = {
+  about: {
+    tab:   document.getElementById('aboutTab'),
+    panel: document.getElementById('aboutPanel'),
+    first: () => document.querySelector('#aboutPanel .tab-close'),
+  },
+  contact: {
+    tab:   document.getElementById('contactTab'),
+    panel: document.getElementById('contactPanel'),
+    first: () => contactDone.hidden ? contactForm.querySelector('[name="name"]') : document.getElementById('contactAgain'),
+  },
+};
+let openPanel = null;
+
+// The panel's closed shape is its tab's outline, so opening looks like the tab growing
+// (and closing like it shrinking back into the tab)
+function clipToTab(p) {
+  const pr = p.panel.getBoundingClientRect();
+  const tr = p.tab.getBoundingClientRect();
+  p.panel.style.setProperty('--ct', (tr.top - pr.top) + 'px');
+  p.panel.style.setProperty('--cr', (pr.right - tr.right) + 'px');
+  p.panel.style.setProperty('--cb', (pr.bottom - tr.bottom) + 'px');
+  p.panel.style.setProperty('--cl', (tr.left - pr.left) + 'px');
+}
+
+function setPanel(name) {
+  if (name === openPanel) return;
+  const closing = openPanel && PANELS[openPanel];
+  if (closing) {
+    clipToTab(closing);
+    closing.panel.classList.remove('is-open');
+    closing.panel.inert = true;
+    closing.tab.setAttribute('aria-expanded', 'false');
+  }
+  openPanel = name;
+  document.documentElement.classList.toggle('panel-open', !!name);
+  if (name) {
+    const p = PANELS[name];
+    clipToTab(p);
+    void p.panel.offsetWidth; // start from the tab's outline
+    p.panel.classList.add('is-open');
+    p.panel.inert = false;
+    p.tab.setAttribute('aria-expanded', 'true');
+    setTimeout(() => p.first().focus({ preventScroll: true }), 300);
+  } else if (closing) {
+    closing.tab.focus({ preventScroll: true });
   }
 }
 
+Object.entries(PANELS).forEach(([name, p]) => {
+  p.tab.addEventListener('click', () => setPanel(name));
+  p.panel.querySelector('.tab-close').addEventListener('click', () => setPanel(null));
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && openPanel) setPanel(null);
+});
+
+// ────────────────────────────────────────────────────────────
+// CONTACT — messages go through Web3Forms straight to my inbox,
+// with the visitor's email as the reply-to
+// ────────────────────────────────────────────────────────────
 function showSent() {
   contactStatus.textContent = '';
   contactForm.hidden = true;
   contactDone.hidden = false;
   document.getElementById('contactAgain').focus({ preventScroll: true });
 }
-
-contactTab.addEventListener('click', () => setContactOpen(true));
-document.getElementById('contactClose').addEventListener('click', () => setContactOpen(false));
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.documentElement.classList.contains('contact-open')) setContactOpen(false);
-});
 
 document.getElementById('contactAgain').addEventListener('click', () => {
   contactDone.hidden = true;
@@ -2119,6 +2270,7 @@ function playReturn(projIdx) {
 
   view = 'hub';
   isTransitioning = true;
+  fillCaption(projIdx); // names the project being returned to while the ring spins to it
   outers.forEach(o => { o.style.pointerEvents = 'none'; });
 
   // Correct card at front, ring offset so it spins into place
@@ -2153,7 +2305,7 @@ function playReturn(projIdx) {
       applyIntroState(1);
       isTransitioning = false;
       outers.forEach(o => { o.style.pointerEvents = ''; });
-      contactTab.classList.add('is-ready');
+      showChrome();
       startFlights();
     },
   });
@@ -2187,7 +2339,7 @@ document.getElementById('projectBack').addEventListener('click', closeProject);
   // only rises once they're in. (Each wait gives up after a few seconds on a very slow connection.)
   const decoded = img => img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   const within  = (promise, ms) => Promise.race([promise, new Promise(r => setTimeout(r, ms))]);
-  const coversReady = within(Promise.all(parts.map(pt => decoded(pt.img))), 8000);
+  const coversReady = within(Promise.all(parts.filter(pt => pt.img.src).map(pt => decoded(pt.img))), 8000);
   within(decoded(skylineEl), 6000).then(() => playIntro(coversReady));
 })();
 
