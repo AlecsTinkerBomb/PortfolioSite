@@ -1,7 +1,11 @@
 name = "portfolio"
 compatibility_date = "2025-01-01"
+# worker.js only runs for videos (so Safari can play them); every other file is served as-is
+main = "worker.js"
 
 [assets]
 directory = "."
+binding = "ASSETS"
 # A missing address shows 404.html (with a "not found" status) instead of a blank page
 not_found_handling = "404-page"
+run_worker_first = ["/assets/*.mp4"]

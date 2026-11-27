@@ -7,3 +7,4 @@ wrangler.toml
 originals
 tools
 ROADMAP.md
+worker.js
