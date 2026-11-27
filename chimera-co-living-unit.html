@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chimera Co-Living Unit — Alec Wright</title>
-  <meta name="description" content="A 2,100-square-foot co-living unit where the shell stays fixed and the plan keeps changing. Studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
+  <meta name="description" content="A 2,100-square-foot adaptive co-living unit. Studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
   <!-- Link previews (LinkedIn, iMessage, Slack…): these need full URLs, so they point at the live site -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Alec Wright">
   <meta property="og:title" content="Chimera Co-Living Unit — Alec Wright">
-  <meta property="og:description" content="A 2,100-square-foot co-living unit where the shell stays fixed and the plan keeps changing. Studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
+  <meta property="og:description" content="A 2,100-square-foot adaptive co-living unit. Studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
   <meta property="og:url" content="https://awright.design/chimera-co-living-unit">
   <meta property="og:image" content="https://awright.design/assets/sm/p4carouselcover.jpg">
   <meta property="og:image:width" content="1600">
@@ -630,11 +630,33 @@
 
     .ps-row img { border-radius: 6px; }
 
+    /* the "Mechanism" toggle under the video, at text width */
+    .ps-text {
+      width: 100%;
+      max-width: 816px; /* 720px of text + the side padding */
+      margin: 0 auto;
+      padding: 0 48px;
+      box-sizing: border-box;
+    }
+
+    /* the moving-walls video: as wide as a row of photos */
+    .ps-video { padding: 0 48px; }
+    .ps-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      background: #111111;
+    }
+
     @media (max-width: 640px) {
       .ps-head             { padding: 72px 24px 32px; }
       .photo-set           { gap: 28px; }
       .ps-full figcaption  { padding: 0 20px; }
       .ps-row              { flex-direction: column; gap: 28px; padding: 0 20px; }
+      .ps-video            { padding: 0 20px; }
+      .ps-text             { padding: 0 24px; }
     }
 
     /* ── PROJECT TEXT — the opening line, label / value facts, and the written sections ── */
@@ -679,7 +701,55 @@
     /* divides the written sections from the reference lists after them */
     .story-rule { margin: 8px 0 56px; }
 
+    /* the three ideas: side by side, one sentence each */
+    .story-ideas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .idea-label {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6e6e6e;
+      margin-bottom: 10px;
+    }
+
+    .story-ideas p {
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: #444444;
+    }
+
+    /* "Project details": the full text and the facts, folded away */
+    .story-more { border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08); }
+
+    .story-more summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: var(--text-sm);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .story-more summary::-webkit-details-marker { display: none; }
+    .story-more summary svg { transition: transform 0.25s ease; }
+    .story-more[open] summary svg { transform: rotate(45deg); }
+    .story-more summary:hover { color: #6e6e6e; }
+    .story-more summary:focus-visible { outline: 2px solid #111111; outline-offset: 4px; }
+
+    .story-more-body { padding: 32px 0 32px; }
+
     @media (max-width: 640px) {
+      .story-ideas      { grid-template-columns: 1fr; gap: 24px; }
       .project-lede     { margin-bottom: 56px; }
       .fact-list        { grid-template-columns: 1fr; gap: 4px; }
       .fact-list dd     { margin-bottom: 14px; }
@@ -737,9 +807,32 @@
       </div>
     </div>
 
-    <!-- Project description: opening line, facts, and the written sections -->
+    <!-- Project description: the opening line and three one-sentence ideas; the full text and the
+         facts sit in "Project details" for anyone who wants them -->
     <div class="project-story">
-      <p class="project-lede">A 2,100-square-foot co-living unit where the shell stays fixed and the plan keeps changing.</p>
+      <p class="project-lede">A 2,100-square-foot adaptive co-living unit.</p>
+
+      <div class="story-ideas">
+        <section>
+          <h2 class="idea-label">Concept</h2>
+          <p>The shell stays fixed; the rooms inside it rearrange as the people living there change.</p>
+        </section>
+        <section>
+          <h2 class="idea-label">Living Together</h2>
+          <p>A sliding wall and folding doors let each household choose, day to day, how much to share.</p>
+        </section>
+        <section>
+          <h2 class="idea-label">One Roof</h2>
+          <p>A single cascading roof ties both units together and collects rainwater for the gardens.</p>
+        </section>
+      </div>
+
+      <details class="story-more">
+        <summary>
+          <span>Project details</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </summary>
+        <div class="story-more-body">
 
       <section class="story-text">
         <h2 class="section-heading">Concept</h2>
@@ -798,6 +891,8 @@
           <dd>Wood framing, with a concrete roof clad in diamond shingles.</dd>
         </dl>
       </section>
+        </div>
+      </details>
     </div>
 
     <img src="assets/p4-p1-spread.jpg" srcset="assets/sm/p4-p1-spread.jpg 1600w, assets/p4-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="5333" loading="lazy" decoding="async" alt="Workshop review board: perspective section, floor plans, sections, interior renders and the telescoping roof geometry" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAoABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDs7vW/FVpeXyQaSLm3SQ/Z2MZ3MvocED8aZqV3rlz4HuJri3mg1PzowixBgfvL90DkDkjr612GZOeDjPA4pRv289c0AedWU/iv+2tJi1g3SW5uVPAABAB4dl6/Q0V6Pg5HX8aKAGyF/wCAHH4UNllAOfqDXh2rapPqOp6yjMypHviEaZOcSZz9eK7b4UyeZo18q28sLK6jMikFjg880Adz2wrk84+lFJGj+YPMVSAPvD1ooA8K1jSL6XU717PT7yR2uZT/AKtwQCx5HrXoXwx02/06z1BtQt5YTK8ZRXJOQFPPP8qKKAO4VsnG0j60UUUAf//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
@@ -868,6 +963,27 @@
           <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDL+GWyXS51kjQ/6T3H+yKmk8W3cBnJi0tljdlUZHJB6deuMHFYPgjXU0uKWOWNijvu+Qe2O5q7Jb2d5AyT312dyjkW0YOQc7vvdev515koR9pLmPRjJqnHlLPxSKppumFY0BaVmO0cfdH+NFQeP76PVbTTltt6eUzFjIo54A7H2orfDaU1fzOfEJuoz//Z');" class="ph ph-wait" src="assets/p4-model-base-underside.jpg" srcset="assets/sm/p4-model-base-underside.jpg 1600w, assets/p4-model-base-underside.jpg 3200w" sizes="(max-width: 640px) 100vw, 50vw" width="3200" height="1800" loading="lazy" decoding="async" data-full="assets/p4-model-base-underside.jpg" alt="The underside of the base: the control board and motors">
           <figcaption>Underneath: the control board and motors</figcaption>
         </figure>
+      </div>
+
+      <!-- The moving walls: originals/Arduino Demo (1).mp4 (1920 × 1080, 12.6 s). Silent, looping;
+           it only downloads and plays while it's on screen (script at the end of the page). -->
+      <figure class="ps-video">
+        <video src="assets/p4-model-arduino-demo.mp4" poster="assets/p4-model-arduino-demo-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="The model's base in motion: motors slide the wall panels along their tracks"></video>
+        <figcaption>The walls in motion, driven by the electronics in the base</figcaption>
+      </figure>
+
+      <!-- How the base works (Alec's text), folded away like "Project details" -->
+      <div class="ps-text">
+        <details class="story-more">
+          <summary>
+            <span>Mechanism</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </summary>
+          <div class="story-more-body">
+        <p class="section-body">The 1/4" = 1'-0" model sits on a hollow base that also houses its machinery. A clear acrylic top plate carries the laser-etched floor plan, and the door tracks are cut straight through it. Below it, four MG90S micro servos stand upright through a 3/4" MDF platform. An Arduino Uno drives them through a PCA9685 servo board. A power bank hidden in the base runs everything, so the model needs no wall cord.</p>
+        <p class="section-body">The servos act out the household unit's adaptable moves, turning the Schröder House's movable partitions into working mechanisms. Two servos sit directly under the pivot jambs of the bedroom folding doors. The other two use arms and pushrods to slide the bedroom pocket wall and the living-room wall. Three buttons on the base run the moves: open the bedrooms to the living room, merge the two bedrooms into one, and open the living room to the shared kitchen. The mechanism parts are 3D printed, and the door leaves are scored foamcore with the paper face acting as the hinge.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1084,5 +1200,17 @@
 </script>
 
 <script src="lightbox.js" defer></script>
+<script>
+  // Model videos play (silently, on a loop) only while on screen, and only start downloading then.
+  // With reduced motion turned on they don't play by themselves; they get play controls instead.
+  document.querySelectorAll('.ps-video video').forEach((v) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+    if (!('IntersectionObserver' in window)) { v.autoplay = true; v.preload = 'auto'; return; }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); }
+      else v.pause();
+    }, { rootMargin: '200px 0px' }).observe(v);
+  });
+</script>
 </body>
 </html>

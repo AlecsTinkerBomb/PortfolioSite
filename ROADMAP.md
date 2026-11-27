@@ -81,6 +81,10 @@ This file is not published (it's listed in `.assetsignore`).
 - [x] **Removed** the "Architecture Student / Fay Jones School…" line top-left.
 - [x] **Archived** the AW DESIGN logo in the gallery's top-right corner (the file and its styles
       are kept; the comment where it was says how to bring it back).
+- [x] **Chimera intro shortened** (option 1): the opening line, then Concept / Living Together /
+      One Roof as one sentence each, side by side (stacked on phones). Your full paragraphs and
+      the three fact lists are inside a "Project details +" toggle below them. About 60 words
+      show before the first drawing (was ~430).
 - [x] **City intro retired** (your call: too jarring). The page fades in straight onto the
       gallery and the ring spins in to Chimera (~1.8 s; a click, tap or key finishes it).
       The intro code is kept: `playIntro()` in `portfolio.html` — the comment in the start-up
@@ -113,8 +117,12 @@ This file is not published (it's listed in `.assetsignore`).
       "Detail" (your call); the rest are still my descriptions of what each photo shows —
       replace any you want to reword.
 - [ ] **CV in the About panel**: send a PDF of your CV and I'll add a "Download CV" link.
-- [ ] **Moving model video**: a 5–10 second silent clip of the Chimera model (if the roof
-      moves, show it moving). Under 25 MB, MP4. It can be the Chimera page's opening image
+- [x] **Moving-walls video** on the Chimera page, under the base photos: your
+      `Arduino Demo (1).mp4` (1920×1080, 12.6 s, 8.7 MB) as `assets/p4-model-arduino-demo.mp4`.
+      Silent, loops, plays only while on screen, and doesn't download until you scroll near it.
+      Under it, your mechanism write-up in a "Mechanism +" toggle (same style as Project details).
+- [ ] **More model video (optional)**: a clip of the whole Chimera model could be the page's
+      opening image and/or play on the front carousel card. Under 25 MB, MP4. It can be the Chimera page's opening image
       and/or play on the front carousel card.
 - [ ] **More Chimera content**: any further spreads / parts. (The written description is
       in — see Done.)
