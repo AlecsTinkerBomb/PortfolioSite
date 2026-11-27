@@ -42,20 +42,30 @@ This file is not published (it's listed in `.assetsignore`).
       opener, then rows that keep each photo whole at one shared height, short captions,
       and click-to-enlarge with arrow-key browsing. Captions are placeholders.
 
+- [x] **Chimera written description**: your text between the details row and spread 1.
+      Story first — the opening line large, then Concept / Living Together / One Roof —
+      then a divider and the reference lists (Project Parameters, Typology & Precedents,
+      Materials). "Duplex" changed to "co-living" throughout; Concept's last two sentences
+      cut because the precedents list says the same (466 → 430 words). The page's
+      link-preview description uses your opening line.
+- [x] **Chimera model photos reordered**: the cover as a full-width banner, then the frame
+      half (left) and solid half (right) side by side.
+
 ## Waiting on you — needs files
 
 - [ ] **Magazine-style project pages** (biggest upgrade). The Chimera model photos are the
       first test of this. Next: export the separate drawings and renders from each board
       (plans, sections, renders, diagrams as their own images) so the boards get the same
       treatment.
-- [ ] **Chimera model photo captions**: the test layout's captions are my descriptions of
-      what each photo shows; replace them with yours.
+- [ ] **Chimera model photo captions**: the three eye-level interior photos are captioned
+      "Detail" (your call); the rest are still my descriptions of what each photo shows —
+      replace any you want to reword.
 - [ ] **CV in the About panel**: send a PDF of your CV and I'll add a "Download CV" link.
 - [ ] **Moving model video**: a 5–10 second silent clip of the Chimera model (if the roof
       moves, show it moving). Under 25 MB, MP4. It can be the Chimera page's opening image
       and/or play on the front carousel card.
-- [ ] **More Chimera content**: the written description for the page, and any further
-      spreads / parts.
+- [ ] **More Chimera content**: any further spreads / parts. (The written description is
+      in — see Done.)
 
 ## Waiting on a decision
 

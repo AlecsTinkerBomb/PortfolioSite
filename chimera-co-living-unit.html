@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chimera Co-Living Unit — Alec Wright</title>
-  <meta name="description" content="A co-living unit under a nested, telescoping roof: studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
+  <meta name="description" content="A 2,100-square-foot co-living unit where the shell stays fixed and the plan keeps changing. Studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
   <!-- Link previews (LinkedIn, iMessage, Slack…): these need full URLs, so they point at the live site -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Alec Wright">
   <meta property="og:title" content="Chimera Co-Living Unit — Alec Wright">
-  <meta property="og:description" content="A co-living unit under a nested, telescoping roof: studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
+  <meta property="og:description" content="A 2,100-square-foot co-living unit where the shell stays fixed and the plan keeps changing. Studio work by Alec Wright and Isaac Davis, August – December 2026, Fay Jones School of Architecture and Design.">
   <meta property="og:url" content="https://alecportfolio.aleccwright2.workers.dev/chimera-co-living-unit">
   <meta property="og:image" content="https://alecportfolio.aleccwright2.workers.dev/assets/sm/p4carouselcover.jpg">
   <meta property="og:image:width" content="1600">
@@ -694,6 +694,54 @@
     @media (prefers-reduced-motion: reduce) {
       .lightbox, .lightbox.is-open { transition: none; }
     }
+
+    /* ── PROJECT TEXT — the opening line, label / value facts, and the written sections ── */
+    .project-story { margin-bottom: 96px; }
+
+    .project-lede {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 400;
+      line-height: 1.35;
+      color: #111111;
+      margin-bottom: 72px;
+    }
+
+    .story-facts { margin-bottom: 56px; }
+    .story-facts .section-label { font-weight: 400; }
+
+    .fact-list {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 14px 28px;
+    }
+
+    .fact-list dt {
+      padding-top: 3px;
+      font-size: var(--text-sm);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999999;
+    }
+
+    .fact-list dd {
+      margin: 0;
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: #444444;
+    }
+
+    .story-text { margin-bottom: 56px; }
+    .story-text .section-heading { margin-bottom: 16px; }
+
+    /* divides the written sections from the reference lists after them */
+    .story-rule { margin: 8px 0 56px; }
+
+    @media (max-width: 640px) {
+      .project-lede     { margin-bottom: 56px; }
+      .fact-list        { grid-template-columns: 1fr; gap: 4px; }
+      .fact-list dd     { margin-bottom: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -745,6 +793,69 @@
       </div>
     </div>
 
+    <!-- Project description: opening line, facts, and the written sections -->
+    <div class="project-story">
+      <p class="project-lede">A 2,100-square-foot co-living unit where the shell stays fixed and the plan keeps changing.</p>
+
+      <section class="story-text">
+        <h2 class="section-heading">Concept</h2>
+        <p class="section-body">Most houses fix the plan and expect people to fit it. The Telescope Co-Living Unit does the reverse. The shell stays fixed and the rooms inside it can be rearranged, so each unit can change as the people living in it change.</p>
+      </section>
+
+      <section class="story-text">
+        <h2 class="section-heading">Living Together, by Choice</h2>
+        <p class="section-body">The two units mirror each other across the shared kitchen. Bi-fold doors on tracks open each bedroom to a small gathering space, and the two ground-floor bedrooms can combine into one room. A full-height sliding wall separates each living room from the shared kitchen. When the wall is open, you can see straight across the house from one private yard to the other. Each household decides every day how much to share.</p>
+      </section>
+
+      <section class="story-text">
+        <h2 class="section-heading">One Roof, One Gesture</h2>
+        <p class="section-body">A single cascading roof connects both units, and in side elevation it reads as a true circle. It's lowest at each unit's curved entry walkway, the narrow end of the telescope, and rises to tall bedroom glazing that looks out over the site. Clerestory windows fill the steps between the roof sections and bring daylight into the middle of the house. The roof's ring structure was developed in Grasshopper and is clad in lapped diamond shingles. Its seams carry rainwater to a single collection point that feeds brick raised garden beds in each yard.</p>
+      </section>
+
+      <!-- reference: the facts after the story -->
+      <hr class="section-rule story-rule">
+
+      <section class="story-facts" aria-labelledby="factsParameters">
+        <h2 class="section-label" id="factsParameters">Project Parameters</h2>
+        <dl class="fact-list">
+          <dt>Program</dt>
+          <dd>Co-living, two units with a shared kitchen and dining space</dd>
+          <dt>Area</dt>
+          <dd>2,100 SF enclosed, total for both units</dd>
+          <dt>Residents</dt>
+          <dd>A permanent household that can grow or shrink (south unit, facing the street) and a rotating group of students (north unit, facing the shared green)</dd>
+          <dt>Each unit</dt>
+          <dd>Three bedrooms (two on the ground floor, one in a loft), two baths, a private living room, and a private yard</dd>
+          <dt>Site</dt>
+          <dd>Fixed orientation. Street to the south, shared green and walkway to the north, neighbors on both sides.</dd>
+        </dl>
+      </section>
+
+      <section class="story-facts" aria-labelledby="factsTypology">
+        <h2 class="section-label" id="factsTypology">Typology &amp; Precedents</h2>
+        <dl class="fact-list">
+          <dt>Typology</dt>
+          <dd>Telescope house. A house built as a series of volumes that step down in size and nest into one another, like the sections of a collapsed telescope.</dd>
+          <dt>Precedent</dt>
+          <dd>Rietveld Schröder House, Gerrit Rietveld (Utrecht, 1924). Moving partitions open the rooms during the day and close them at night.</dd>
+          <dt>Precedent</dt>
+          <dd>House N, Sou Fujimoto (Oita, 2008). Rooms nested inside rooms, lit from above.</dd>
+        </dl>
+      </section>
+
+      <section class="story-facts" aria-labelledby="factsMaterials">
+        <h2 class="section-label" id="factsMaterials">Materials</h2>
+        <dl class="fact-list">
+          <dt>Exterior</dt>
+          <dd>Vertical cedar siding. On the two street-facing facades, the cedar is charred and has stained louvers in front of it.</dd>
+          <dt>Interior</dt>
+          <dd>Warm-toned concrete floors, with operable panels in dark-stained or charred wood.</dd>
+          <dt>Structure</dt>
+          <dd>Wood framing, with a concrete roof clad in diamond shingles.</dd>
+        </dl>
+      </section>
+    </div>
+
     <img src="assets/p4-p1-spread.jpg" srcset="assets/sm/p4-p1-spread.jpg 1600w, assets/p4-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="5333" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAoABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDs7vW/FVpeXyQaSLm3SQ/Z2MZ3MvocED8aZqV3rlz4HuJri3mg1PzowixBgfvL90DkDkjr612GZOeDjPA4pRv289c0AedWU/iv+2tJi1g3SW5uVPAABAB4dl6/Q0V6Pg5HX8aKAGyF/wCAHH4UNllAOfqDXh2rapPqOp6yjMypHviEaZOcSZz9eK7b4UyeZo18q28sLK6jMikFjg880Adz2wrk84+lFJGj+YPMVSAPvD1ooA8K1jSL6XU717PT7yR2uZT/AKtwQCx5HrXoXwx02/06z1BtQt5YTK8ZRXJOQFPPP8qKKAO4VsnG0j60UUUAf//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
   </div>
 
@@ -758,28 +869,33 @@
 
     <div class="photo-set">
       <figure class="ps-full">
-        <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyGEM8qKSAGYDmvQl0bSbeHy4bUx3JQ8yRmRw2OoB964vSpbe2uhLc2/nheVXdjB9a62Tx1FPdmeexzJtCZBB4Gcdvc1yV3K/unTQjG15HHarpdxpd15U7hiw3KQeSPcdqKv8AiTUjqmoeYUCrGNi+uKK3hJuKctzGaSk0tj//2Q==');" class="ph ph-wait" src="assets/p4-model-solid-half.jpg" srcset="assets/sm/p4-model-solid-half.jpg 1600w, assets/p4-model-solid-half.jpg 3200w" sizes="100vw" width="3200" height="1800" loading="lazy" decoding="async" data-full="assets/p4-model-solid-half.jpg" alt="The solid half of the model, cut open in section">
-        <figcaption>The solid half, cut open in section</figcaption>
+        <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyWxs3vbkRIrHIySB0HrXW6F4RgmvYzcJI/I2AsApb34zXLafeSWFys0fOOGU9GHpXaP4stLGSGWCC5nuViGPMcIi557ZJ/SuWs6l7ROmiqdryMvx1oK6TdW8sKQpBKCoCrhtw6k/nRVPXfEd9ra+XdOgiDbhGiAAH+f60VpS5lFKW5lVcXJuOx//Z');" class="ph ph-wait" src="assets/p4carouselcover.jpg" srcset="assets/sm/p4carouselcover.jpg 1600w, assets/p4carouselcover.jpg 3200w" sizes="100vw" width="3200" height="1800" loading="lazy" decoding="async" data-full="assets/p4carouselcover.jpg" alt="The whole model, both halves together">
+        <figcaption>Both halves together</figcaption>
       </figure>
 
+      <!-- the two halves: frame on the left, solid on the right -->
       <div class="ps-row">
         <figure style="--r: 1.778">
-          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDznTrJprpI9gZXOCDWp/Ylv5XmFZAue35VtaJYxLIkjLk5wPatVdGubnUJZHuR9n3/ACx45UAivMnWfNoejCmuXU4afRzHIVXJHuMGiu4vdGks5jJLJHJFISQMfMp/w5ooVdidJXP/2Q==');" class="ph ph-wait" src="assets/p4-model-frame-half.jpg" srcset="assets/sm/p4-model-frame-half.jpg 1600w, assets/p4-model-frame-half.jpg 2048w" sizes="(max-width: 640px) 100vw, 62vw" width="2048" height="1152" loading="lazy" decoding="async" data-full="assets/p4-model-frame-half.jpg" alt="The frame half of the model under its perforated roof">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDznTrJprpI9gZXOCDWp/Ylv5XmFZAue35VtaJYxLIkjLk5wPatVdGubnUJZHuR9n3/ACx45UAivMnWfNoejCmuXU4afRzHIVXJHuMGiu4vdGks5jJLJHJFISQMfMp/w5ooVdidJXP/2Q==');" class="ph ph-wait" src="assets/p4-model-frame-half.jpg" srcset="assets/sm/p4-model-frame-half.jpg 1600w, assets/p4-model-frame-half.jpg 2048w" sizes="(max-width: 640px) 100vw, 50vw" width="2048" height="1152" loading="lazy" decoding="async" data-full="assets/p4-model-frame-half.jpg" alt="The frame half of the model under its perforated roof">
           <figcaption>The frame half, under the perforated roof</figcaption>
         </figure>
-        <figure style="--r: 1">
-          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyzSbOTU9QhtVLKHb55FQtsXuSPSu7s/B+mX0iQRo/lojbnaTbIZAepwCMY6AVm6TYfYfDX2uxmEjTDbK6EgY/usO2OldJ4dvjrdwLkqlqlhh2jhHDZBGeex9O2OtebWqycvd2R6FKlFR97dnBeJNLt9J1qW1tXdo0A+91B7jPf60V1viaGw1CG4urtFtGLfuJC2WkPrj0OBxRW9OrzLUxqUnF6HJ6BrcmiX2/Be1lOJox/wChD3/nXUXviay0X7RHpCJJPOVZsD92jDPPueenSiilOlGU02EKkoxaRxt3dz3s5mupGkkPc9vYDtRRRWqVjNts/9k=');" class="ph ph-wait" src="assets/p4-model-aerial.jpg" srcset="assets/sm/p4-model-aerial.jpg 1600w, assets/p4-model-aerial.jpg 3019w" sizes="(max-width: 640px) 100vw, 36vw" width="3019" height="3019" loading="lazy" decoding="async" data-full="assets/p4-model-aerial.jpg" alt="Looking down into the model: bedrooms, stair and dining">
-          <figcaption>From above: bedrooms, stair and dining</figcaption>
+        <figure style="--r: 1.778">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyGEM8qKSAGYDmvQl0bSbeHy4bUx3JQ8yRmRw2OoB964vSpbe2uhLc2/nheVXdjB9a62Tx1FPdmeexzJtCZBB4Gcdvc1yV3K/unTQjG15HHarpdxpd15U7hiw3KQeSPcdqKv8AiTUjqmoeYUCrGNi+uKK3hJuKctzGaSk0tj//2Q==');" class="ph ph-wait" src="assets/p4-model-solid-half.jpg" srcset="assets/sm/p4-model-solid-half.jpg 1600w, assets/p4-model-solid-half.jpg 3200w" sizes="(max-width: 640px) 100vw, 50vw" width="3200" height="1800" loading="lazy" decoding="async" data-full="assets/p4-model-solid-half.jpg" alt="The solid half of the model, cut open in section">
+          <figcaption>The solid half, cut open in section</figcaption>
         </figure>
       </div>
 
       <div class="ps-row">
+        <figure style="--r: 1">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAYABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyzSbOTU9QhtVLKHb55FQtsXuSPSu7s/B+mX0iQRo/lojbnaTbIZAepwCMY6AVm6TYfYfDX2uxmEjTDbK6EgY/usO2OldJ4dvjrdwLkqlqlhh2jhHDZBGeex9O2OtebWqycvd2R6FKlFR97dnBeJNLt9J1qW1tXdo0A+91B7jPf60V1viaGw1CG4urtFtGLfuJC2WkPrj0OBxRW9OrzLUxqUnF6HJ6BrcmiX2/Be1lOJox/wChD3/nXUXviay0X7RHpCJJPOVZsD92jDPPueenSiilOlGU02EKkoxaRxt3dz3s5mupGkkPc9vYDtRRRWqVjNts/9k=');" class="ph ph-wait" src="assets/p4-model-aerial.jpg" srcset="assets/sm/p4-model-aerial.jpg 1600w, assets/p4-model-aerial.jpg 3019w" sizes="(max-width: 640px) 100vw, 23vw" width="3019" height="3019" loading="lazy" decoding="async" data-full="assets/p4-model-aerial.jpg" alt="Looking down into the model: bedrooms, stair and dining">
+          <figcaption>From above: bedrooms, stair and dining</figcaption>
+        </figure>
         <figure style="--r: 1.5">
-          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDIsFiRIbG1t90a8DzApHf5j9evTviprMk3YghtUWbyTKMqFwOMZOOp4/Wr2nYhheR5S/J+9wzDt1555Pf7wwauaSs12D5kCYlY+YTwR6jP14/4DmvFlLc9qKtYpeRu0WfUpZY0WGF38s5O7GO/sRRW9ZRTQQXEM1ov2ZY2kAch1PH6Z4474opwnFfErinGpL4Wf//Z');" class="ph ph-wait" src="assets/p4-model-roof-layers.jpg" srcset="assets/sm/p4-model-roof-layers.jpg 1600w, assets/p4-model-roof-layers.jpg 3200w" sizes="(max-width: 640px) 100vw, 46vw" width="3200" height="2133" loading="lazy" decoding="async" data-full="assets/p4-model-roof-layers.jpg" alt="Close-up of the nested perforated roof layers">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDIsFiRIbG1t90a8DzApHf5j9evTviprMk3YghtUWbyTKMqFwOMZOOp4/Wr2nYhheR5S/J+9wzDt1555Pf7wwauaSs12D5kCYlY+YTwR6jP14/4DmvFlLc9qKtYpeRu0WfUpZY0WGF38s5O7GO/sRRW9ZRTQQXEM1ov2ZY2kAch1PH6Z4474opwnFfErinGpL4Wf//Z');" class="ph ph-wait" src="assets/p4-model-roof-layers.jpg" srcset="assets/sm/p4-model-roof-layers.jpg 1600w, assets/p4-model-roof-layers.jpg 3200w" sizes="(max-width: 640px) 100vw, 35vw" width="3200" height="2133" loading="lazy" decoding="async" data-full="assets/p4-model-roof-layers.jpg" alt="Close-up of the nested perforated roof layers">
           <figcaption>Nested perforated roof layers</figcaption>
         </figure>
         <figure style="--r: 1.781">
-          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBlrLNJYqLjk/8APQLt3fhnr9KyfEknlwWu+XJHmfM3vjHWo2uJkurSGJlXzSwLFckADPFM8VspSyDpuVtwIJ+lealqem5e6ylYzJHZjdMqPuJOTyRj/wCtRWfck2SRxoS0fBCntwTRVcnNqT7Tl0P/2Q==');" class="ph ph-wait" src="assets/p4-model-roof-junction.jpg" srcset="assets/sm/p4-model-roof-junction.jpg 1600w, assets/p4-model-roof-junction.jpg 2048w" sizes="(max-width: 640px) 100vw, 54vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-roof-junction.jpg" alt="Where the white roofs meet the perforated screen">
+          <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBlrLNJYqLjk/8APQLt3fhnr9KyfEknlwWu+XJHmfM3vjHWo2uJkurSGJlXzSwLFckADPFM8VspSyDpuVtwIJ+lealqem5e6ylYzJHZjdMqPuJOTyRj/wCtRWfck2SRxoS0fBCntwTRVcnNqT7Tl0P/2Q==');" class="ph ph-wait" src="assets/p4-model-roof-junction.jpg" srcset="assets/sm/p4-model-roof-junction.jpg 1600w, assets/p4-model-roof-junction.jpg 2048w" sizes="(max-width: 640px) 100vw, 42vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-roof-junction.jpg" alt="Where the white roofs meet the perforated screen">
           <figcaption>Where the two roofs meet</figcaption>
         </figure>
       </div>
@@ -787,15 +903,15 @@
       <div class="ps-row">
         <figure style="--r: 1.781">
           <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDB1Ai3itZFkwqyCMoV3Kw9WHU8D9ap6hBGs7S20MXkPDIxmQAc4PygjsRisC31O4N1ud9w3CQj1IUgfpVexnm+0lfNfaY3GM8Y2muGNFrqd0q6l0NSytVS20542MUkk5DFWIyq84/H+goqPTJcppo2jDSSP9CMCisq17/13NaNrf12P//Z');" class="ph ph-wait" src="assets/p4-model-interior-frame.jpg" srcset="assets/sm/p4-model-interior-frame.jpg 1600w, assets/p4-model-interior-frame.jpg 2048w" sizes="(max-width: 640px) 100vw, 33vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-interior-frame.jpg" alt="Eye level inside the frame, with the roof's shadows on the floor">
-          <figcaption>Inside the frame</figcaption>
+          <figcaption>Detail</figcaption>
         </figure>
         <figure style="--r: 1.781">
           <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDOgu1cjmqOra8dPuhAqks6BkbAwDz1qtBIdqn2rI8QS7tQQsoJEPBz7mvMhTTlqepUqNRujcCDUtMtLh44xcyFWaRBt2jPJ4oqKxlK6Zbgdo1/lRRqtB2T1P/Z');" class="ph ph-wait" src="assets/p4-model-doorway.jpg" srcset="assets/sm/p4-model-doorway.jpg 1600w, assets/p4-model-doorway.jpg 2048w" sizes="(max-width: 640px) 100vw, 33vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-doorway.jpg" alt="Eye level through a doorway in the solid half">
-          <figcaption>Through the doorway</figcaption>
+          <figcaption>Detail</figcaption>
         </figure>
         <figure style="--r: 1.781">
           <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDFh8pGnlmsZLny0/drvKEkZGDjk9P1q8zXLeSLDw5C7OgY743cKfTk+57VWXV/sD3DRRHzIELht/XAPtU9/qt9d+HtOuoru4ge6cbtshPBB4rylfqeq2uhMNP8UqryW+ladZEg7XRIYzz6krmin6D4Rh1O4P268uLl87sysWH4DP8AjRV8yIa7n//Z');" class="ph ph-wait" src="assets/p4-model-looking-up.jpg" srcset="assets/sm/p4-model-looking-up.jpg 1600w, assets/p4-model-looking-up.jpg 2048w" sizes="(max-width: 640px) 100vw, 33vw" width="2048" height="1150" loading="lazy" decoding="async" data-full="assets/p4-model-looking-up.jpg" alt="Looking up through the frame at the perforated roof">
-          <figcaption>Looking up through the frame</figcaption>
+          <figcaption>Detail</figcaption>
         </figure>
       </div>
 
