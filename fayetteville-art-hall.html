@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="prefetch" href="monte-ne-artists-retreat.html">
   <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add('js');try{var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))document.documentElement.classList.add('night');}catch(e){}</script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -186,7 +187,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .meta-value {
@@ -204,7 +205,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #aaaaaa;
+      color: #6e6e6e;
       margin-bottom: 20px;
     }
 
@@ -339,7 +340,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #bbbbbb;
+      color: #6e6e6e;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -467,14 +468,19 @@
       display: block;
     }
 
-    /* ── HIDE NATIVE SCROLLBAR ── */
+    /* a slim scrollbar (a neutral grey that shows over the dark cover and the white panel) */
     html {
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(128,128,128,0.55) transparent;
       scroll-behavior: smooth;
     }
-    html::-webkit-scrollbar {
-      display: none;
-    }
+    html::-webkit-scrollbar       { width: 9px; }
+    html::-webkit-scrollbar-track { background: transparent; }
+    html::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.55); border: 2px solid transparent; border-radius: 9px; background-clip: content-box; }
+
+    /* the edge-to-edge images are 100vw wide, which includes the scrollbar; trim that sliver
+       rather than letting it add a sideways scrollbar */
+    body { overflow-x: clip; }
 
     /* ── CUSTOM SCROLL INDICATOR ── */
     .scroll-dot {
@@ -563,7 +569,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .prev-count { font-variant-numeric: tabular-nums; }
@@ -612,7 +618,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .prev-arrow {
@@ -656,6 +662,8 @@
       .prev-arrow   { width: 42px; height: 42px; }
     }
   </style>
+  <!-- full-screen viewer for the boards and photos -->
+  <link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
 
@@ -762,13 +770,13 @@
   </div>
 
   <div class="image-stack">
-    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAMABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1jUbiW3jJgXc56egrKgudeAuPPiBQANE4ABPqMV0BUMxzR5a+9AFbT7iS4iBmUq/cdqKtBApyKKAP/9k=');" src="assets/p2-1.jpg" srcset="assets/sm/p2-1.jpg 1600w, assets/p2-1.jpg 3200w" sizes="100vw" width="3200" height="1600" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait">
-    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAlABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD124d/NVFLYIzhBkn/AAqlrulSa1oEtnHPNbyuoKuGwdw5AbHb1pbx991hN+5RtClTyeufcfpTr7UZtO0d51s5prhVxHDChcs3bOOgz1oA4zwVP4nsr/7BLp9xJZJIVme5bAj55KMeWx6Dg0Vf0Xxpr9xdLHrHhPULdHKqrwRlgpJwS2ccDrmikhsj8VeN9V03UTaaFolxdhAVkme1lKhgei4A3D36VkR/ETxWtu5k8OSNLkbcWkwAHfjv+Yr0/BJJyaNrZ60COK8LeOdT1PUBa63olzZBxhJVtpdhb0JI+Ue5NFdrtbI5opgIYw7ZOT7UeUNm3JxjFFFAAsQU5XIooooA/9k=');" src="assets/p2-p3-spread-1.jpg" srcset="assets/sm/p2-p3-spread-1.jpg 1600w, assets/p2-p3-spread-1.jpg 3200w" sizes="100vw" width="3200" height="4974" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait">
+    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAMABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1jUbiW3jJgXc56egrKgudeAuPPiBQANE4ABPqMV0BUMxzR5a+9AFbT7iS4iBmUq/cdqKtBApyKKAP/9k=');" src="assets/p2-1.jpg" srcset="assets/sm/p2-1.jpg 1600w, assets/p2-1.jpg 3200w" sizes="100vw" width="3200" height="1600" loading="lazy" decoding="async" alt="Site plan: the folded roof of the art hall and the winding path through the site" class="project-img ph ph-wait">
+    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAlABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD124d/NVFLYIzhBkn/AAqlrulSa1oEtnHPNbyuoKuGwdw5AbHb1pbx991hN+5RtClTyeufcfpTr7UZtO0d51s5prhVxHDChcs3bOOgz1oA4zwVP4nsr/7BLp9xJZJIVme5bAj55KMeWx6Dg0Vf0Xxpr9xdLHrHhPULdHKqrwRlgpJwS2ccDrmikhsj8VeN9V03UTaaFolxdhAVkme1lKhgei4A3D36VkR/ETxWtu5k8OSNLkbcWkwAHfjv+Yr0/BJJyaNrZ60COK8LeOdT1PUBa63olzZBxhJVtpdhb0JI+Ue5NFdrtbI5opgIYw7ZOT7UeUNm3JxjFFFAAsQU5XIooooA/9k=');" src="assets/p2-p3-spread-1.jpg" srcset="assets/sm/p2-p3-spread-1.jpg 1600w, assets/p2-p3-spread-1.jpg 3200w" sizes="100vw" width="3200" height="4974" loading="lazy" decoding="async" alt="Final board: exploded axonometric, model photos, sections and elevations of the art hall" class="project-img ph ph-wait">
     <!-- same picture as the "Final Work" button above (p2-7.jpg is an identical copy), so it's only downloaded once -->
-    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDudU1O4gvrhRctGiEnO7AArHTxcHbadSmUE7Q+w7c/XpXS3vh6PUriSSWRdrMTtMef61GfCGnyRhHii57qhH6ZoTt0B6lDT9Yu/wC1oo5Lh5FJHG/IINFbeneG7XTplkjwdowBjHH50Uhn/9k=');" src="assets/p2-p3.jpg" srcset="assets/sm/p2-p3.jpg 1600w, assets/p2-p3.jpg 3200w" sizes="100vw" width="3200" height="1762" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait">
-    <img src="assets/p2-8.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCASvFdqwktg8ca4MbZb7zHk9P8irJ86eC4dBJHIZ3aTYNgfjgYxx0qnp93axaxcl45GEQEMe0hcgb8lh6nitb+2DJE/wC75d5mbHGSScfkOK5bm1iqmn3DLtSC2bPOXjLk/i2aKj/tucAlJZFxkdFP9KK007Gevc//2Q=='); width: 90%; margin: 0 auto 96px;">
-    <img src="assets/p2-9.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcI80ssiIq7/8AlkwOwbsHIHbp1qGaxvbfUo4LhhHE+5sDAYgAnAJ45p81w6uiFiWWMKCT0X0H5ms+/mLzq843qCqj1XOcEfQivJTuei1YstZf6YCJdyq7bMnkqQKKy5YJLZy0EzR+WcDHqaKfLfqK9j//2Q=='); width: 90%; margin: 0 auto;">
-    <img src="assets/p2carouselcover.jpeg" width="1376" height="768" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDl4LXTp7QFYeQOm47m/E9z29gT7BbvQrSYxhpVhb5i2wehAx9OvPtWHaOEjV4tyv2JOcfpU8lxLJdbZm35jwT0JPrWHNNPSTNLJrYgk0uLY7QylgpPzEYBHb8aKikhVkKnJIOQ3pRW/tZPqZ8i7H//2Q=='); width: 90%; margin: 96px auto 0;">
+    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDudU1O4gvrhRctGiEnO7AArHTxcHbadSmUE7Q+w7c/XpXS3vh6PUriSSWRdrMTtMef61GfCGnyRhHii57qhH6ZoTt0B6lDT9Yu/wC1oo5Lh5FJHG/IINFbeneG7XTplkjwdowBjHH50Uhn/9k=');" src="assets/p2-p3.jpg" srcset="assets/sm/p2-p3.jpg 1600w, assets/p2-p3.jpg 3200w" sizes="100vw" width="3200" height="1762" loading="lazy" decoding="async" alt="Site model from above, showing the art hall's folded roof and the path" class="project-img ph ph-wait">
+    <img src="assets/p2-8.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="Interior render: daylight falling through the steel frame and glazing" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCASvFdqwktg8ca4MbZb7zHk9P8irJ86eC4dBJHIZ3aTYNgfjgYxx0qnp93axaxcl45GEQEMe0hcgb8lh6nitb+2DJE/wC75d5mbHGSScfkOK5bm1iqmn3DLtSC2bPOXjLk/i2aKj/tucAlJZFxkdFP9KK007Gevc//2Q=='); width: 90%; margin: 0 auto 96px;">
+    <img src="assets/p2-9.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="Interior render: the gallery hall in warm, indirect light" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCcI80ssiIq7/8AlkwOwbsHIHbp1qGaxvbfUo4LhhHE+5sDAYgAnAJ45p81w6uiFiWWMKCT0X0H5ms+/mLzq843qCqj1XOcEfQivJTuei1YstZf6YCJdyq7bMnkqQKKy5YJLZy0EzR+WcDHqaKfLfqK9j//2Q=='); width: 90%; margin: 0 auto;">
+    <img src="assets/p2carouselcover.jpeg" width="1376" height="768" loading="lazy" decoding="async" alt="Night render of the entry court and its sculpture, with the lit roof folds behind" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAANABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDl4LXTp7QFYeQOm47m/E9z29gT7BbvQrSYxhpVhb5i2wehAx9OvPtWHaOEjV4tyv2JOcfpU8lxLJdbZm35jwT0JPrWHNNPSTNLJrYgk0uLY7QylgpPzEYBHb8aKikhVkKnJIOQ3pRW/tZPqZ8i7H//2Q=='); width: 90%; margin: 96px auto 0;">
   </div>
 
   <div class="panel-inner" style="padding-top: 0; padding-bottom: 0; margin-bottom: -16px; position: relative; z-index: 10;">
@@ -776,8 +784,8 @@
   </div>
 
   <div class="p2-image-block">
-    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAoABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2QuoOCRWdrmrjSLISrH5kkjbYx2zjvV4gZOXxz0qhqy2V2iWM88SzyDMIY855AIH50AZXhvWby6vHt7gmZmy7EdIx/T6UVtabZWumR/ZLZGyBudyPvH1JooAwLjxzBbXkkEtowAdkEm/IJBxzgcVY0W9h1+8lvLvShDPZMEilEhfepzyOBxwetc/OsQv54U8N7opbkh2Ky/N833vTHetLTtau7ErDa6FNFatJjAjkJBJ6kntQB1yhTN5u4nIwOeKK5iz17Vbi8TforohkClvLfgE9eRiigDpJXlXzDCN7AcKTgH8a4bxS+qLqlt5cl/5a27OwRW24JIAYr/EDj8MfWiigDn7U6kLyxZDe/JcRrL5iTncSRkY9Pfp60UUUgP/Z');" src="assets/p2-p2-1.jpg" srcset="assets/sm/p2-p2-1.jpg 1600w, assets/p2-p2-1.jpg 3200w" sizes="100vw" width="3200" height="5333" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait">
-    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAVABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0PUtTvYtcCW7ZtBHlmBAKuD0IPWtCO7nmgt285EMhKsdnfqKy7jU473UmjFmCqTmIyCTG8L1J4rXfTra5i3TbgCvKhyAnt7VzRcnJ2ZrJJJXRHaSXv9qvDLdQzwLHv+SPaQSeAeTRVN7nR7W7aIXEqTR4BILfz6UVpGdtH+ZLjcvx6LbRnKrg89OOvWnrpUMVrPDbfuvO6kZOD9CaKKtQitiXJsqr4btDHPHKWdJG3L2MfA4Booopezj2HzPuf//Z');" src="assets/p2-p2-2jpg.jpg" srcset="assets/sm/p2-p2-2jpg.jpg 1600w, assets/p2-p2-2jpg.jpg 3200w" sizes="100vw" width="3200" height="2799" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait">
+    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAoABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2QuoOCRWdrmrjSLISrH5kkjbYx2zjvV4gZOXxz0qhqy2V2iWM88SzyDMIY855AIH50AZXhvWby6vHt7gmZmy7EdIx/T6UVtabZWumR/ZLZGyBudyPvH1JooAwLjxzBbXkkEtowAdkEm/IJBxzgcVY0W9h1+8lvLvShDPZMEilEhfepzyOBxwetc/OsQv54U8N7opbkh2Ky/N833vTHetLTtau7ErDa6FNFatJjAjkJBJ6kntQB1yhTN5u4nIwOeKK5iz17Vbi8TforohkClvLfgE9eRiigDpJXlXzDCN7AcKTgH8a4bxS+qLqlt5cl/5a27OwRW24JIAYr/EDj8MfWiigDn7U6kLyxZDe/JcRrL5iTncSRkY9Pfp60UUUgP/Z');" src="assets/p2-p2-1.jpg" srcset="assets/sm/p2-p2-1.jpg 1600w, assets/p2-p2-1.jpg 3200w" sizes="100vw" width="3200" height="5333" loading="lazy" decoding="async" alt="Part 2 board, Roof Transformation: the expand experiments, diagrams and interior studies" class="project-img ph ph-wait">
+    <img style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAVABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0PUtTvYtcCW7ZtBHlmBAKuD0IPWtCO7nmgt285EMhKsdnfqKy7jU473UmjFmCqTmIyCTG8L1J4rXfTra5i3TbgCvKhyAnt7VzRcnJ2ZrJJJXRHaSXv9qvDLdQzwLHv+SPaQSeAeTRVN7nR7W7aIXEqTR4BILfz6UVpGdtH+ZLjcvx6LbRnKrg89OOvWnrpUMVrPDbfuvO6kZOD9CaKKtQitiXJsqr4btDHPHKWdJG3L2MfA4Booopezj2HzPuf//Z');" src="assets/p2-p2-2jpg.jpg" srcset="assets/sm/p2-p2-2jpg.jpg 1600w, assets/p2-p2-2jpg.jpg 3200w" sizes="100vw" width="3200" height="2799" loading="lazy" decoding="async" alt="Part 2 models: the expanding frame structure, with scale figures and a car" class="project-img ph ph-wait">
     <div class="p2-text-overlay" id="project-p2">
       <p class="section-label">Part 2</p>
       <h2 class="section-heading">Roof Transformation</h2>
@@ -1028,5 +1036,6 @@
   })();
 </script>
 
+<script src="lightbox.js" defer></script>
 </body>
 </html>

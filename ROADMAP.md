@@ -63,6 +63,46 @@ This file is not published (it's listed in `.assetsignore`).
 - [x] **"In Progress" tag** on the Chimera card (was "Most Recent"). Set per project with
       `badge:` in `PROJECTS`; the gallery still lands on the project marked `recent: true`.
 
+## Done — Nov 27, 2026
+
+- [x] **New "Alec Wright Portfolio" title image** replaces the ASCII title, in the gallery's top-right
+      corner (fades in with the gallery). Shown as drawn by day, inverted at night. Its full-size original is in
+      `originals/transparent/` (the image script would flatten a transparent PNG onto white,
+      so this one's web copy, `assets/alec-wright-portfolio.png`, is made by hand).
+- [x] **Interactive grid background** in the gallery (the hanging city stays on underneath as
+      a faint underlay, 15% — `CITY_UNDERLAY` in `portfolio.html`; on desktop it shrinks toward
+      the top-left so the ball ends just left of the title — `CITY_TITLE_GAP`). The grid is
+      the ASCII art's own character grid (19.2 × 32.2px cells in the image, scaled with the
+      city and lined up with it), and the city sits in front of it: `assets/cityskyline2-clear.png`
+      is a transparent copy of `cityskyline2.png` (made by hand, same look on the dark intro).
+      Thin lines; eases
+      slightly away from the cursor (or a finger). No wave on carousel turns (removed at your
+      request). Settings are at the top of the GRID section in `portfolio.html`.
+- [x] **Removed** the "Architecture Student / Fay Jones School…" line top-left.
+- [x] **Archived** the AW DESIGN logo in the gallery's top-right corner (the file and its styles
+      are kept; the comment where it was says how to bring it back).
+- [x] **City intro retired** (your call: too jarring). The page fades in straight onto the
+      gallery and the ring spins in to Chimera (~1.8 s; a click, tap or key finishes it).
+      The intro code is kept: `playIntro()` in `portfolio.html` — the comment in the start-up
+      section says how to bring it back.
+- [x] **Page-not-found screen** (`404.html`, switched on in `wrangler.toml`) with a way back.
+- [x] **Full-screen viewer for every board and photo** on all project pages (`lightbox.css`,
+      `lightbox.js`): tall boards fit the width and scroll; click to zoom to full
+      resolution, drag to look around, arrows to step through.
+- [x] **Readable small text**: light-grey labels and captions darkened to pass the
+      accessibility contrast standard.
+- [x] **Descriptions for all 15 boards** (for screen readers and Google Images; they also
+      caption the viewer).
+- [x] **Slim scrollbar** back on project pages.
+- [x] **Home-screen icon** (`assets/apple-touch-icon.png`) for iPhones and bookmarks.
+
+## Waiting on you — Cloudflare settings
+
+- [ ] **Make www.awright.design work**: add a `www` DNS record and a redirect to
+      awright.design (Cloudflare dashboard).
+- [ ] **Always use HTTPS**: SSL/TLS → Edge Certificates → *Always Use HTTPS* (one toggle).
+- [ ] **Visitor stats (optional)**: turn on Cloudflare Web Analytics for awright.design.
+
 ## Waiting on you — needs files
 
 - [ ] **Magazine-style project pages** (biggest upgrade). The Chimera model photos are the
@@ -78,6 +118,8 @@ This file is not published (it's listed in `.assetsignore`).
       and/or play on the front carousel card.
 - [ ] **More Chimera content**: any further spreads / parts. (The written description is
       in — see Done.)
+- [ ] **Bigger Fayetteville cover**: it's only 1376px wide, so it looks soft full-screen on
+      large screens. A wider export (3000px+) would fix it.
 
 ## Waiting on a decision
 

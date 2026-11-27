@@ -17,14 +17,16 @@
   <meta property="og:image:alt" content="Chimera Co-Living Unit model by Alec Wright">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>try{var d=document.documentElement,q=new URLSearchParams(location.search).get('mode');if(q==='auto')sessionStorage.removeItem('mode');else if(q==='night'||q==='day')sessionStorage.setItem('mode',q);var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))d.classList.add('night');}catch(e){}</script>
-  <script>try{var st=history.state,d=document.documentElement;if(sessionStorage.getItem('returnFromProject')||(st&&st.hub!=null)||sessionStorage.getItem('introSeen')){d.style.opacity='0';d.classList.add('intro-done');}}catch(e){}</script>
+  <!-- The page starts hidden and fades in already on the gallery (the intro is retired) -->
+  <script>document.documentElement.style.opacity='0';document.documentElement.classList.add('intro-done');</script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
   <!-- Everything the intro needs, fetched first: the skyline and the gallery covers -->
-  <link rel="preload" as="image" href="assets/cityskyline2.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/cityskyline2-clear.png" fetchpriority="high">
   <link rel="preload" as="image" href="assets/alec-wright-portfolio.png">
   <link rel="preload" as="image" href="assets/sm/p1carouselcover.jpg" imagesrcset="assets/sm/p1carouselcover.jpg 1600w, assets/p1carouselcover.jpg 3200w" imagesizes="(max-width: 639px) 225px, 480px">
   <link rel="preload" as="image" href="assets/p2carouselcover.jpeg">
@@ -141,7 +143,10 @@
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
-      transform: scaleY(-1);
+      /* flipped about its top edge; on desktop applyIntroState() also shrinks it toward the
+         top-left corner as the gallery arrives, to clear the title */
+      transform-origin: 0 0;
+      transform: translateY(100%) scaleY(-1);
       /* The intro fades the city in from the top of the screen down: a soft-edged mask slides
          along it as --reveal goes 0% → 140%. (The image is flipped, so "to top" runs down the screen.) */
       --reveal: 0%;
@@ -150,22 +155,26 @@
     }
 
     /* Intro already played this session: show the city fully built */
-    .intro-done .entry-skyline { -webkit-mask-image: none; mask-image: none; }
+    /* In the gallery the city's lower edge (the image's top: it hangs flipped) is lighter, so the
+       project caption sits on clean paper (fitCityFade() sets where the fade sits) */
+    .intro-done .entry-skyline {
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.25) var(--fade-a, 10%), #000 var(--fade-b, 34%));
+              mask-image: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.25) var(--fade-a, 10%), #000 var(--fade-b, 34%));
+    }
 
-    /* ─── ENTRY TITLE — "Alec Wright Portfolio" along the bottom (assets/alec-wright-portfolio.png) ───
+    /* ─── TITLE — "Alec Wright Portfolio", top right (assets/alec-wright-portfolio.png) ───
        The artwork is drawn for a light background: transparent letter faces with grey extruded sides.
-       This whole layer is colour-inverted in the light gallery, so the title carries its own invert to
-       cancel that out — it shows as drawn by day, and inverted on the dark intro and at night.
-       Same height as the ASCII title it replaced, so the gallery's spacing works out the same. */
+       It shows as drawn in the light gallery and inverted on dark screens (the intro, night); it
+       fades in with the gallery. applyIntroState() sets both. */
     .entry-title {
-      position: absolute;
-      bottom: 32px;
-      left: 36px;
-      z-index: 2;
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      z-index: 60;
       display: block;
-      height: clamp(60px, min(26vw, 20.2vh), 190px);
+      height: clamp(52px, 11vh, 108px);
       width: auto;
-      filter: invert(1);
+      opacity: 0;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
@@ -442,7 +451,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.18em;
       font-variant-numeric: tabular-nums;
-      opacity: 0.45;
+      opacity: 0.62; /* readable against the background in both modes */
     }
 
     .cc-name {
@@ -457,28 +466,43 @@
       font-size: 0.68rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      opacity: 0.5;
+      opacity: 0.62;
     }
 
-    /* ─── IDENTITY — who this is, top-left, opposite the logo ─── */
-    .site-id {
+    /* ─── GRID — fine graph-paper grid behind the gallery (drawn by the GRID script) ─── */
+    .bg-grid {
       position: fixed;
-      top: 34px;
-      left: 36px;
-      z-index: 60;
-      font-family: var(--font-ui);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      line-height: 1.7;
-      text-transform: uppercase;
-      color: rgba(17,17,17,0.55);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
       opacity: 0;
-      transition: opacity 0.6s ease;
       pointer-events: none;
     }
 
-    .site-id.is-ready { opacity: 1; }
-    .site-id strong { display: block; font-weight: 500; color: #111111; }
+    /* ─── SKIP INTRO — small, bottom right, only while the intro plays ─── */
+    .intro-skip {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 70;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.75);
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, background-color 0.2s ease;
+    }
+
+    .intro-skip.is-shown { opacity: 1; pointer-events: auto; }
+    .intro-skip:hover    { background: rgba(255,255,255,0.12); color: #ffffff; }
 
     /* ─── CORNER TABS — night switch, About and Contact, bottom right.
            About and Contact each grow into a panel. ─── */
@@ -773,16 +797,13 @@
     .night .corner-tab:hover { background: rgba(255,255,255,0.14); }
     .night .tab-panel { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
     .night .carousel-caption { color: #e8e5df; }
-    .night .site-id { color: rgba(232,229,223,0.5); }
-    .night .site-id strong { color: #e8e5df; }
 
     /* Flipping the switch eases between day and night instead of jumping */
     .mode-switching #bgLayer      { transition: background-color 0.7s ease; }
     .mode-switching #scrollCanvas { transition: filter 0.7s ease; }
     .mode-switching .site-logo    { transition: filter 0.7s ease; }
-    .mode-switching .carousel-caption,
-    .mode-switching .site-id,
-    .mode-switching .site-id strong { transition: color 0.7s ease, opacity 0.6s ease; }
+    .mode-switching .carousel-caption { transition: color 0.7s ease; }
+    .mode-switching .entry-title      { transition: filter 0.7s ease; }
 
     .entry-stars {
       position: absolute;
@@ -815,7 +836,7 @@
     /* ─── RESPONSIVE ─── */
     @media (max-width: 600px) {
       .site-logo      { height: 36px; top: 32px; right: 20px; }
-      .site-id        { top: 30px; left: 20px; font-size: 0.6rem; letter-spacing: 0.12em; }
+      .entry-title    { top: 22px; right: 20px; height: 62px; }
       .entry-skyline  { width: 170%; left: -35%; height: auto; }
       .carousel-hint  { bottom: 24vh; } /* clear of the title along the bottom */
     }
@@ -823,14 +844,18 @@
 </head>
 <body>
 
-<!-- Global logo — fixed, always visible -->
-<img class="site-logo" src="assets/logo.png" alt="AW Design" />
+<!-- The "AW DESIGN" logo is archived for now (Nov 2026). Its styles (.site-logo) are kept;
+     to bring it back, restore: <img class="site-logo" src="assets/logo.png" alt="AW Design" /> -->
 
-<!-- Who this is — top-left, appears with the gallery -->
-<p class="site-id" id="siteId"><strong>Architecture Student</strong>Fay Jones School &middot; University of Arkansas</p>
+<!-- Site title, top right — fades in with the gallery -->
+<img class="entry-title" src="assets/alec-wright-portfolio.png" width="1000" height="456" alt="Alec Wright Portfolio" draggable="false" fetchpriority="high" />
 
 <!-- Shared background underlay — color driven by applyIntroState -->
 <div id="bgLayer"></div>
+
+<!-- Fine graph-paper grid behind the gallery: it bends slightly away from the cursor (drawn by
+     the GRID script). The hanging city stays on as a faint underlay (CITY_UNDERLAY). -->
+<canvas class="bg-grid" id="bgGrid" aria-hidden="true"></canvas>
 
 <!-- ══════════════════════════════════════════
      SCROLL CANVAS — Entry
@@ -842,8 +867,7 @@
      ENTRY PAGE
 ══════════════════════════════════════════ -->
 <section id="entry" aria-label="Intro">
-  <img class="entry-title" src="assets/alec-wright-portfolio.png" width="1000" height="456" alt="Alec Wright Portfolio" draggable="false" fetchpriority="high" />
-  <img class="entry-skyline" src="assets/cityskyline2.png" width="2092" height="768" alt="" aria-hidden="true" draggable="false" fetchpriority="high" />
+  <img class="entry-skyline" src="assets/cityskyline2-clear.png" width="2092" height="768" alt="" aria-hidden="true" draggable="false" fetchpriority="high" />
   <div class="entry-stars" aria-hidden="true"></div>
   <div class="entry-flyers" aria-hidden="true">
     <img class="entry-plane" id="entryPlane" src="assets/plane.png" alt="" draggable="false" />
@@ -889,6 +913,9 @@
 <!-- ══════════════════════════════════════════
      CORNER TABS — night switch, About, Contact. About and Contact grow into panels.
 ══════════════════════════════════════════ -->
+<!-- shown during the intro; any click, tap, key or scroll also skips it -->
+<button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+
 <!-- dims the page behind an open panel; a tap on it closes the panel -->
 <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true"></div>
 
@@ -1174,8 +1201,9 @@ const starsEl       = document.querySelector('.entry-stars');
 const planeEl       = document.getElementById('entryPlane');
 const birdEl        = document.getElementById('entryBird');
 const captionEl     = document.getElementById('carouselCaption');
-const siteIdEl      = document.getElementById('siteId');
 const cornerTabs    = document.getElementById('cornerTabs');
+const introSkip     = document.getElementById('introSkip');
+const gridCanvas    = document.getElementById('bgGrid');
 const titleEl       = document.querySelector('.entry-title');
 const outers = [], parts = [];
 
@@ -1211,12 +1239,14 @@ function cardDims() {
   }
   const r      = 320 * CARD_SCALE;
   const before = Math.min(480, vw * 0.33); // the desktop size before the 25%
-  // The front card and its caption have to fit between the identity line at the top and the
-  // title along the bottom. On shorter screens the card grows only as far as that space allows
+  // The front card and its caption have to fit between the title at the top and the corner
+  // buttons along the bottom. On shorter screens the card grows only as far as that space allows
   // (never smaller than before), and the ring is centred in that space.
   const vh     = window.innerHeight;
-  const top    = siteIdEl.getBoundingClientRect().bottom + 12 + CAPTION_ROOM;
-  const bottom = vh - 32 - titleEl.offsetHeight - 14;
+  // the caption sits above the card; keep both clear of the title in the top-right corner
+  // and of the corner buttons along the bottom
+  const top    = Math.max(24 + CAPTION_ROOM, titleEl.getBoundingClientRect().bottom + 16);
+  const bottom = vh - 24 - 42 - 14;
   const k      = 1.06 * PERSPECTIVE / (PERSPECTIVE - r); // how much bigger the front card looks than its layout size
   const fit    = (bottom - top) / k * 16 / 9;
   const w      = Math.max(before, Math.min(before * CARD_SCALE, fit));
@@ -1382,6 +1412,7 @@ window.addEventListener('resize', () => {
   // keep the skyline / title framing and the stars matched to the new size
   layoutTrack();
   if (view === 'hub') gsap.set(scrollTrack, { y: -panDistance() });
+  if (view === 'hub') applyIntroState(1); // re-fit the city beside the title
   makeStars();
   resizeCards();
   placeCaption();
@@ -1485,6 +1516,7 @@ function placeCaption() {
   const k = 1.06 * PERSPECTIVE / (PERSPECTIVE - r);
   captionEl.style.left   = `calc(50% - ${Math.round(w / 2 * k)}px)`;
   captionEl.style.bottom = `calc(50% + ${Math.round(h / 2 * k + 18 - shift)}px)`; // follows the ring's shift
+  fitCityFade();
 }
 
 // ────────────────────────────────────────────────────────────
@@ -1656,6 +1688,7 @@ carouselWrap.addEventListener('touchend', () => {
 window.addEventListener('wheel', (e) => {
   if (e.target.closest && e.target.closest('.tab-panel')) return; // the About and Contact panels scroll normally
   e.preventDefault();
+  if (view === 'entry') { skipIntro(); return; }
   if (view !== 'hub' || isTransitioning || leavingToProject) return;
 
   // Line / page deltas (Firefox mouse wheels) → pixels
@@ -1695,7 +1728,7 @@ window.addEventListener('touchmove', (e) => {
 // ────────────────────────────────────────────────────────────
 // INTRO — the upside-down city builds from the top edge down while the
 // camera pans down to the title, then everything inverts and the gallery
-// rises into place. Plays once per browser session and can't be skipped.
+// rises into place. Plays once per browser session; any click, tap, key or scroll skips it.
 // ────────────────────────────────────────────────────────────
 const INTRO = {
   build:      1.7,  // s — skyline fades in, top of the screen first
@@ -1715,6 +1748,32 @@ function layoutTrack() {
   scrollTrack.style.height = `calc(100vh + ${panDistance()}px)`;
 }
 
+// How strongly the city still shows under the grid in the gallery (0 = gone, 1 = full strength)
+const CITY_UNDERLAY = 0.15;
+// Where the drawing ends in the city image (the ball's right edge), as a share of its width
+const CITY_RIGHT_END = 0.953;
+const CITY_TITLE_GAP = 28; // px between the ball and the title
+
+// The city's size in the gallery: full width on phones; on desktop, just small enough to clear the title
+function cityGalleryScale() {
+  if (window.innerWidth <= 600) return 1;
+  const t = titleEl.getBoundingClientRect(); // width from its height: right even before the image loads
+  const room = t.right - t.height * (1000 / 456) - CITY_TITLE_GAP;
+  return Math.min(1, room / (skylineEl.offsetWidth * CITY_RIGHT_END));
+}
+
+// The city is lighter from just above the project caption down, so the caption sits on clean
+// paper. The city hangs flipped, so its lower edge on screen is the top of its own mask.
+function fitCityFade() {
+  const city = skylineEl.getBoundingClientRect();
+  if (!city.height) return;
+  const lightFrom = captionEl.getBoundingClientRect().top - 14; // fully light from here down
+  const a = (city.bottom - lightFrom) / city.height * 100;
+  const b = a + 70 / city.height * 100;                          // back to full over ~70px
+  skylineEl.style.setProperty('--fade-a', Math.max(0, a).toFixed(2) + '%');
+  skylineEl.style.setProperty('--fade-b', Math.max(0.1, b).toFixed(2) + '%');
+}
+
 // p = 0: intro (dark) → p = 1: gallery (light with an inverted city — at night it stays dark)
 function applyIntroState(p) {
   // Background goes from dark to light as the gallery slides in (stays dark at night)
@@ -1728,10 +1787,20 @@ function applyIntroState(p) {
     scrollCanvas.style.filter = `invert(${inv})`;
   }
 
-  // Skyline settles to a faint 5% behind the gallery; the plane and bird stay just as faint
-  const faint = String(1.0 - p * 0.95);
-  skylineEl.style.opacity = faint;
-  flyersEl.style.opacity  = faint;
+  // The city fades back to a faint underlay as the gallery arrives and the grid fades in
+  // with it; the plane and bird stay on, faintly
+  skylineEl.style.opacity  = String(1 - p * (1 - CITY_UNDERLAY));
+  // On desktop the city also shrinks toward the top-left so its right end (the ball) stops
+  // just left of the title
+  const s = 1 - p * (1 - cityGalleryScale());
+  skylineEl.style.transform = `translateY(${s * 100}%) scale(${s}, ${-s})`;
+  if (p > 0) fitCityFade();
+  flyersEl.style.opacity   = String(1.0 - p * 0.95);
+  gridCanvas.style.opacity = String(p);
+  if (p > 0 && gridReady) drawGrid(); // the grid follows the city's character cells as it moves
+  // the title fades in with the gallery: inverted on the dark intro and at night, as drawn by day
+  titleEl.style.opacity = String(p);
+  titleEl.style.filter  = `invert(${night ? 1 : 1 - p})`;
 
   // Gallery slides up from the bottom
   hubEl.style.transform     = `translateY(${(1 - p) * 100}vh)`;
@@ -1768,7 +1837,17 @@ function playIntro(coversReady = Promise.resolve()) {
     // the gallery doesn't rise until its covers are loaded (no pause at all if they already are)
     .addPause(INTRO.handoff, () => coversReady.then(() => introTimeline && introTimeline.resume()));
   launchFlyers();
+  setTimeout(() => { if (view === 'entry') introSkip.classList.add('is-shown'); }, 600);
 }
+
+// Any click, tap, key or scroll during the intro jumps straight to the gallery
+function skipIntro() {
+  if (view !== 'entry' || !introTimeline) return;
+  setIntroEnd();
+  arriveAtHub();
+}
+window.addEventListener('pointerdown', skipIntro);
+window.addEventListener('keydown', skipIntro);
 
 // The intro's last frame, shown straight away when it already played this session
 function setIntroEnd() {
@@ -1782,6 +1861,7 @@ function setIntroEnd() {
 function arriveAtHub() {
   view = 'hub';
   isTransitioning = false;
+  introSkip.classList.remove('is-shown');
   outers.forEach(o => { o.style.pointerEvents = ''; });
   applyIntroState(1);
   updateRing();
@@ -1790,9 +1870,8 @@ function arriveAtHub() {
   startFlights();
 }
 
-// The identity line and the corner tabs stay hidden through the intro and appear with the gallery
+// The corner tabs stay hidden through the intro and appear with the gallery
 function showChrome() {
-  siteIdEl.classList.add('is-ready');
   cornerTabs.classList.add('is-ready');
 }
 
@@ -1823,6 +1902,7 @@ function setNight(on) {
   root.classList.toggle('night', night);
   applyIntroState(1);
   makeStars();
+  drawGrid(); // grid lines switch between dark-on-light and light-on-dark
   // replay the stars' fade-in
   starsEl.style.animation = 'none';
   void starsEl.offsetWidth;
@@ -1858,7 +1938,7 @@ function makeStars() {
   starsEl.textContent = '';
   if (!night) return;
   const top    = skylineEl.offsetHeight + 30;
-  const bottom = scrollTrack.offsetHeight - titleEl.offsetHeight - 70;
+  const bottom = scrollTrack.offsetHeight - 70;
   const width  = window.innerWidth;
   if (bottom - top < 40) return;
   const count  = Math.max(8, Math.min(40, Math.round(width * (bottom - top) / 22000)));
@@ -2362,6 +2442,122 @@ function playReturn(projIdx) {
 }
 
 // ────────────────────────────────────────────────────────────
+// GRID — fine graph-paper grid behind the gallery. The lines ease slightly away from the
+// cursor (or a finger), so it feels a little responsive. It only redraws while that moves.
+// ────────────────────────────────────────────────────────────
+// The lines follow the city's character grid: the ASCII art was set in a monospace font whose
+// characters are 19.205 × 32.21 px in cityskyline2-clear.png (2092px wide), so the cells are tall,
+// not square. They line up with the city wherever it is and however big it's drawn.
+const GRID = {
+  charW:     19.205, // character width, in the city image's pixels
+  charH:     32.21,  // line height, in the city image's pixels
+  imgW:      2092,   // the city image's width
+  topOffset: -4.43,  // first line below the top of the (flipped) city, in its pixels (nudged up 5)
+  step:      6,     // px between the points that make up each line (keeps the bends smooth)
+  lens:      70,    // px — the bend is strongest this far from the cursor and fades past ~3×
+  push:      10,    // how hard the lines are pushed away from the cursor (at most ~6px)
+};
+
+const gctx = gridCanvas.getContext('2d');
+const grid = {
+  w: 0, h: 0, dpr: 1,
+  mx: -9999, my: -9999,  // where the bend is now (eases toward the pointer)
+  tx: -9999, ty: -9999,  // where the pointer is
+  s: 0, ts: 0,           // bend strength now / target (0 = no bend, 1 = full)
+  raf: null,
+};
+
+function sizeGrid() {
+  grid.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  grid.w = window.innerWidth;
+  grid.h = window.innerHeight;
+  gridCanvas.width  = Math.round(grid.w * grid.dpr);
+  gridCanvas.height = Math.round(grid.h * grid.dpr);
+  drawGrid();
+}
+
+// How far a point moves: pushed away from the cursor, strongest a little way out from it
+function gridOffset(x, y) {
+  let dx = 0, dy = 0;
+  if (grid.s > 0.002) {
+    const ox = x - grid.mx, oy = y - grid.my;
+    const r2 = ox * ox + oy * oy, L = GRID.lens;
+    if (r2 < 9 * L * L * 4) {
+      const r = Math.sqrt(r2) || 1;
+      const k = grid.s * GRID.push * (r / L) * Math.exp(-r2 / (2 * L * L));
+      dx += ox / r * k;
+      dy += oy / r * k;
+    }
+  }
+  return [dx, dy];
+}
+
+function drawGrid() {
+  const { w, h, dpr } = grid;
+  gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  gctx.clearRect(0, 0, w, h);
+  gctx.lineWidth = 1;
+  gctx.strokeStyle = night ? 'rgba(232,229,223,0.075)' : 'rgba(17,17,17,0.075)';
+  const st = GRID.step;
+  // cell size and starting point from where the city is on screen right now
+  const city = skylineEl.getBoundingClientRect();
+  const u  = (city.width || w) / GRID.imgW;
+  const cw = GRID.charW * u, ch = GRID.charH * u;
+  const x0 = ((city.left % cw) + cw) % cw - cw;
+  const y0 = (((city.top + GRID.topOffset * u) % ch) + ch) % ch - ch;
+  const c  = Math.max(cw, ch);
+  gctx.beginPath();
+  for (let x = x0; x <= w + cw; x += cw) {            // vertical lines
+    for (let y = -c, first = true; y <= h + c; y += st, first = false) {
+      const [dx, dy] = gridOffset(x, y);
+      if (first) gctx.moveTo(x + dx + 0.5, y + dy); else gctx.lineTo(x + dx + 0.5, y + dy);
+    }
+  }
+  for (let y = y0; y <= h + ch; y += ch) {            // horizontal lines
+    for (let x = -c, first = true; x <= w + c; x += st, first = false) {
+      const [dx, dy] = gridOffset(x, y);
+      if (first) gctx.moveTo(x + dx, y + dy + 0.5); else gctx.lineTo(x + dx, y + dy + 0.5);
+    }
+  }
+  gctx.stroke();
+}
+
+// One animation frame: ease the bend toward the pointer
+function gridFrame() {
+  grid.mx += (grid.tx - grid.mx) * 0.18;
+  grid.my += (grid.ty - grid.my) * 0.18;
+  grid.s  += (grid.ts - grid.s) * 0.08;
+  drawGrid();
+  const moving = Math.abs(grid.tx - grid.mx) + Math.abs(grid.ty - grid.my) > 0.3 ||
+                 Math.abs(grid.ts - grid.s) > 0.004;
+  grid.raf = moving ? requestAnimationFrame(gridFrame) : null;
+}
+
+function wakeGrid() {
+  if (prefersReducedMotion || grid.raf) return;
+  grid.raf = requestAnimationFrame(gridFrame);
+}
+
+// The pointer bends the grid wherever it is; a finger's bend fades when it lifts
+function gridPointer(e) {
+  if (grid.tx === -9999) { grid.mx = e.clientX; grid.my = e.clientY; } // first move: start right there
+  grid.tx = e.clientX;
+  grid.ty = e.clientY;
+  grid.ts = 1;
+  wakeGrid();
+}
+window.addEventListener('pointermove', gridPointer, { passive: true });
+window.addEventListener('pointerdown', gridPointer, { passive: true });
+window.addEventListener('pointerup',     (e) => { if (e.pointerType !== 'mouse') { grid.ts = 0; wakeGrid(); } });
+window.addEventListener('pointercancel', () => { grid.ts = 0; wakeGrid(); });
+document.documentElement.addEventListener('mouseleave', () => { grid.ts = 0; wakeGrid(); });
+window.addEventListener('blur', () => { grid.ts = 0; wakeGrid(); });
+
+window.addEventListener('resize', sizeGrid);
+sizeGrid();
+var gridReady = true; // (var: applyIntroState can check it before this point runs)
+
+// ────────────────────────────────────────────────────────────
 // INIT — returning from a project, intro already seen this session, or first landing
 // ────────────────────────────────────────────────────────────
 layoutTrack();
@@ -2373,25 +2569,31 @@ document.getElementById('projectBack').addEventListener('click', closeProject);
   const idx = pendingReturnIndex();
   if (idx != null) { playReturn(idx); return; }
 
-  let seen = false;
-  try { seen = !!sessionStorage.getItem('introSeen'); } catch (e) {}
-  if (seen) {
-    setIntroEnd();
-    arriveAtHub();
-    gsap.to(document.documentElement, { opacity: 1, duration: 0.35, ease: 'power1.out', clearProps: 'opacity' });
-    return;
-  }
-
-  applyIntroState(0);
-  document.documentElement.style.opacity = '';
-  // Hold on the dark screen until the skyline has loaded, so the build never runs on a
-  // half-loaded image. The gallery covers keep downloading during the build; the gallery
-  // only rises once they're in. (Each wait gives up after a few seconds on a very slow connection.)
+  // The city intro is retired: the page fades in on the gallery and the ring spins in.
+  // (playIntro() is kept below; calling it here instead of playArrival() brings the intro back,
+  // along with the head script that starts the page hidden.)
+  // It waits for the city, title and covers (a few seconds at most on a slow connection).
   const decoded = img => img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   const within  = (promise, ms) => Promise.race([promise, new Promise(r => setTimeout(r, ms))]);
-  const coversReady = within(Promise.all(parts.filter(pt => pt.img.src).map(pt => decoded(pt.img))), 8000);
-  within(Promise.all([decoded(skylineEl), decoded(titleEl)]), 6000).then(() => playIntro(coversReady));
+  const imgs = [skylineEl, titleEl, ...parts.filter(pt => pt.img.src).map(pt => pt.img)];
+  within(Promise.all(imgs.map(decoded)), 4000).then(playArrival);
 })();
+
+// Landing: everything is in place except the ring, which spins in to the most recent project
+function playArrival() {
+  setIntroEnd();
+  view = 'entry';
+  isTransitioning = true;
+  fillCaption(HOME_INDEX);
+  outers.forEach(o => { o.style.pointerEvents = 'none'; });
+  const spin = { a: REVEAL_SPIN };
+  const turn = () => { angle = HOME_ANGLE + spin.a; updateRing(); };
+  turn();
+  gsap.to(document.documentElement, { opacity: 1, duration: 0.5, ease: 'power1.out', clearProps: 'opacity' });
+  // a click, tap or key during the spin finishes it at once (skipIntro)
+  introTimeline = gsap.timeline({ onComplete: () => { introTimeline = null; arriveAtHub(); } })
+    .to(spin, { a: 0, duration: 1.8, ease: 'power3.out', onUpdate: turn }, 0.1);
+}
 
 // Leaving for a project: hide the page so a Back-button restore never shows the expanded cover…
 window.addEventListener('pagehide', () => {

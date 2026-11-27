@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="prefetch" href="fayetteville-art-hall.html">
   <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add('js');try{var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))document.documentElement.classList.add('night');}catch(e){}</script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -184,7 +185,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .meta-value {
@@ -200,7 +201,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #aaaaaa;
+      color: #6e6e6e;
       margin-bottom: 20px;
     }
 
@@ -348,7 +349,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #bbbbbb;
+      color: #6e6e6e;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -418,11 +419,19 @@
       .js img.ph { transition: none; }
     }
 
+    /* a slim scrollbar (a neutral grey that shows over the dark cover and the white panel) */
     html {
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(128,128,128,0.55) transparent;
       scroll-behavior: smooth;
     }
-    html::-webkit-scrollbar { display: none; }
+    html::-webkit-scrollbar       { width: 9px; }
+    html::-webkit-scrollbar-track { background: transparent; }
+    html::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.55); border: 2px solid transparent; border-radius: 9px; background-clip: content-box; }
+
+    /* the edge-to-edge images are 100vw wide, which includes the scrollbar; trim that sliver
+       rather than letting it add a sideways scrollbar */
+    body { overflow-x: clip; }
 
     .scroll-dot {
       position: fixed;
@@ -477,7 +486,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .prev-count { font-variant-numeric: tabular-nums; }
@@ -526,7 +535,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .prev-arrow {
@@ -570,6 +579,8 @@
       .prev-arrow   { width: 42px; height: 42px; }
     }
   </style>
+  <!-- full-screen viewer for the boards and photos -->
+  <link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
 
@@ -671,7 +682,7 @@
         Top
       </a>
     </section>
-    <img src="assets/p3-p3-spread.jpg" srcset="assets/sm/p3-p3-spread.jpg 1600w, assets/p3-p3-spread.jpg 3200w" sizes="100vw" width="3200" height="8559" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCABAABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2QnHFRXJkMIEMgjcuACRkHnkflmpScGmvKkab5CAo70IHqZkd5O1xsNyn/H60eNuMKFzt+7175/U0VoxxxKfkjRSWLnAAyT3+tFNu5KTW5VuHg+0tkF3Xhv3hAHA7fjVmHZJbhtoCnnGc1Fc26GQyPLIu4YwoHH6VLEEa3whJUetIojW4zeLH5IyR94N04zRUkMSB943E9MmigB8sayLtcZH1pERIo9qcL9c1g6Z4sTUvE97or2U0L24JDnkMASM8dAeMV0JQEAc4oARCCTjt1opVXb0ooAoa3mHS7qWE+XL5TfvF4bhTjn2rze21bU4PF8Nut9fXAK5EdxIQB8pPXp+len6jZ/b7Ce23mMyIyhgM4yMZ/Wuah8J3VvfRPuidAGQuGKsqkYA/CgDpNOuPtNqCSSy/KSe5xRUKC4s3jhjQMhPJwTn8faigD//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+    <img src="assets/p3-p3-spread.jpg" srcset="assets/sm/p3-p3-spread.jpg 1600w, assets/p3-p3-spread.jpg 3200w" sizes="100vw" width="3200" height="8559" loading="lazy" decoding="async" alt="Final work board: the culinary school proposed inside the Porter Produce Warehouse, with the solid and void cast models" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCABAABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2QnHFRXJkMIEMgjcuACRkHnkflmpScGmvKkab5CAo70IHqZkd5O1xsNyn/H60eNuMKFzt+7175/U0VoxxxKfkjRSWLnAAyT3+tFNu5KTW5VuHg+0tkF3Xhv3hAHA7fjVmHZJbhtoCnnGc1Fc26GQyPLIu4YwoHH6VLEEa3whJUetIojW4zeLH5IyR94N04zRUkMSB943E9MmigB8sayLtcZH1pERIo9qcL9c1g6Z4sTUvE97or2U0L24JDnkMASM8dAeMV0JQEAc4oARCCTjt1opVXb0ooAoa3mHS7qWE+XL5TfvF4bhTjn2rze21bU4PF8Nut9fXAK5EdxIQB8pPXp+len6jZ/b7Ce23mMyIyhgM4yMZ/Wuah8J3VvfRPuidAGQuGKsqkYA/CgDpNOuPtNqCSSy/KSe5xRUKC4s3jhjQMhPJwTn8faigD//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
   </div>
 
   <div class="panel-inner" style="padding-top: 0; padding-bottom: 0; margin-bottom: -16px; position: relative; z-index: 10;">
@@ -692,7 +703,7 @@
         Top
       </a>
     </section>
-    <img src="assets/p3-p2-spread.jpg" srcset="assets/sm/p3-p2-spread.jpg 1600w, assets/p3-p2-spread.jpg 3200w" sizes="100vw" width="3200" height="4974" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAlABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Tmo5WIxgn3xQwmLEoygdgRSsHbjA6frQBEsjmRQX470UqQMGGQAAc8GigBYoAjl95JNOLqkgV51BbopwM1m6/rY0KK3cWclwJpPLHl4yp+nU9+npXL2njS+ur+WW8SytrSFGZ0Y5MeD/ABk4wfpSclexSi2rnd+WAfvt1z1oqhoOo3Oq6eLq6s/syucxAk5dOzFSMrn0PNFMks6lplrq1oba8jLxk5GGKlT6gjkHmud0/wCHtlZahHLNcyXVrBzBbSouFb1ZgBvx2B+pyaKKVh3Z1tFFFMR//9k='); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+    <img src="assets/p3-p2-spread.jpg" srcset="assets/sm/p3-p2-spread.jpg 1600w, assets/p3-p2-spread.jpg 3200w" sizes="100vw" width="3200" height="4974" loading="lazy" decoding="async" alt="Part 2 board, Art Corridor Site Analysis: drawings and analyses of the site" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAlABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Tmo5WIxgn3xQwmLEoygdgRSsHbjA6frQBEsjmRQX470UqQMGGQAAc8GigBYoAjl95JNOLqkgV51BbopwM1m6/rY0KK3cWclwJpPLHl4yp+nU9+npXL2njS+ur+WW8SytrSFGZ0Y5MeD/ABk4wfpSclexSi2rnd+WAfvt1z1oqhoOo3Oq6eLq6s/syucxAk5dOzFSMrn0PNFMks6lplrq1oba8jLxk5GGKlT6gjkHmud0/wCHtlZahHLNcyXVrBzBbSouFb1ZgBvx2B+pyaKKVh3Z1tFFFMR//9k='); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
   </div>
 
   <div class="panel-inner" style="padding-top: 0; padding-bottom: 0; margin-bottom: -16px; position: relative; z-index: 10;">
@@ -713,7 +724,7 @@
         Top
       </a>
     </section>
-    <img src="assets/p3-p1-spread.jpg" srcset="assets/sm/p3-p1-spread.jpg 1600w, assets/p3-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="5973" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAtABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Mvgnijdlc++KbI6R5Zs8DJxSkZT5fXvQAqOGopEG0YOOuaKAK1yyStJEskXmbcEFxkZ9RXOeKb7XbfV7O10i+s7SJomaVp0DsTnjaOp4zWJqNnoeq6/qTRs6TCRmlZoMgOhAOGz/AHhXL+J5hY6foUOnXV3FA9vMkpKmJ5P3mGyD+P1FJSG4taGhpPxD8STa9ZWd1dW7K94sEoWBRxv2nBoquNK07RdU0WG1guDM15bkSsu5ADIMgt6+lFMR2lxDp9rrc2FkWdpJSu1sfM2SSOPb9KpappGjX2o2lhfNO1yryRRyBwC+5w7HbjjB71uXuivcaibj7SqlHfA8vP3sj17UkvhaKTXxqLTfvlZNpCEEAHJGQe9TvuMxDNpk2oafb3EdyUN3E0R3Ko8xWymcD2ziirT+Czc6lYTTX+RaXa3CqsON2CMAnd7UU1fqDP/Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+    <img src="assets/p3-p1-spread.jpg" srcset="assets/sm/p3-p1-spread.jpg 1600w, assets/p3-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="5973" loading="lazy" decoding="async" alt="Part 1 board, Urban Vertical Precedent Study: the Rosenthal Center for Contemporary Art by Zaha Hadid" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAtABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Mvgnijdlc++KbI6R5Zs8DJxSkZT5fXvQAqOGopEG0YOOuaKAK1yyStJEskXmbcEFxkZ9RXOeKb7XbfV7O10i+s7SJomaVp0DsTnjaOp4zWJqNnoeq6/qTRs6TCRmlZoMgOhAOGz/AHhXL+J5hY6foUOnXV3FA9vMkpKmJ5P3mGyD+P1FJSG4taGhpPxD8STa9ZWd1dW7K94sEoWBRxv2nBoquNK07RdU0WG1guDM15bkSsu5ADIMgt6+lFMR2lxDp9rrc2FkWdpJSu1sfM2SSOPb9KpappGjX2o2lhfNO1yryRRyBwC+5w7HbjjB71uXuivcaibj7SqlHfA8vP3sj17UkvhaKTXxqLTfvlZNpCEEAHJGQe9TvuMxDNpk2oafb3EdyUN3E0R3Ko8xWymcD2ziirT+Czc6lYTTX+RaXa3CqsON2CMAnd7UU1fqDP/Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
   </div>
 
   <!-- Previous project (the oldest leads back to the most recent) -->
@@ -926,5 +937,6 @@
   })();
 </script>
 
+<script src="lightbox.js" defer></script>
 </body>
 </html>

@@ -3,3 +3,5 @@ compatibility_date = "2025-01-01"
 
 [assets]
 directory = "."
+# A missing address shows 404.html (with a "not found" status) instead of a blank page
+not_found_handling = "404-page"

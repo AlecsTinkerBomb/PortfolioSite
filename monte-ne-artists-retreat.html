@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="prefetch" href="chimera-co-living-unit.html">
   <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add('js');try{var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))document.documentElement.classList.add('night');}catch(e){}</script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -184,7 +185,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .meta-value {
@@ -199,7 +200,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #aaaaaa;
+      color: #6e6e6e;
       margin-bottom: 20px;
     }
 
@@ -324,7 +325,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #bbbbbb;
+      color: #6e6e6e;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -394,11 +395,19 @@
       .js img.ph { transition: none; }
     }
 
+    /* a slim scrollbar (a neutral grey that shows over the dark cover and the white panel) */
     html {
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(128,128,128,0.55) transparent;
       scroll-behavior: smooth;
     }
-    html::-webkit-scrollbar { display: none; }
+    html::-webkit-scrollbar       { width: 9px; }
+    html::-webkit-scrollbar-track { background: transparent; }
+    html::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.55); border: 2px solid transparent; border-radius: 9px; background-clip: content-box; }
+
+    /* the edge-to-edge images are 100vw wide, which includes the scrollbar; trim that sliver
+       rather than letting it add a sideways scrollbar */
+    body { overflow-x: clip; }
 
     .scroll-dot {
       position: fixed;
@@ -453,7 +462,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .prev-count { font-variant-numeric: tabular-nums; }
@@ -502,7 +511,7 @@
       font-size: var(--text-sm);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #999999;
+      color: #6e6e6e;
     }
 
     .prev-arrow {
@@ -546,6 +555,8 @@
       .prev-arrow   { width: 42px; height: 42px; }
     }
   </style>
+  <!-- full-screen viewer for the boards and photos -->
+  <link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
 
@@ -643,7 +654,7 @@
       <p class="section-body">
         This project situated the dwelling and frame system within an artist's retreat on the Fayetteville site of Monte Ne. Program designation and site circulation were the critical focus.
       </p>
-      <img src="assets/p1-p3-spread.jpg" srcset="assets/sm/p1-p3-spread.jpg 1600w, assets/p1-p3-spread.jpg 3200w" sizes="100vw" width="3200" height="5973" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAtABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1eAXMl9I5kPkq5G0nrVoPtkKseGPyn+lURqK288sTRn75+YH3ptxPcGaQJjYig7duQ9AGkz4ZVAyx/QetFRojRvuGXDdcnlf8RRQBk3drMbqVhE5DMcEDNNxeiPZtm2+m01eQGK6kMZBZpMsQQTj0x9auCaPJHmJkHBG4dfSgCjZPel1Ehbbnnenb60VPbXe/K3GIpd2NjEA+2PWigDyu+e7h8Z6jc22j6vciO7Zm2PGsbAN2zzj3pt1cXh8zXpdL1RZBqSsbFYY9zDG8HeByo27c+9ds3gx21K9u21OQi6lZxH5fEYPb73NXofDu3T2tpLx2HmhwyrtxxjHWgDy/SJ3vvGtpcy6Tr0bTX6zfvQpjiBfODx90Z60V6pb+H0guIpftMrmNgQGJ7fjRQB//2Q=='); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+      <img src="assets/p1-p3-spread.jpg" srcset="assets/sm/p1-p3-spread.jpg 1600w, assets/p1-p3-spread.jpg 3200w" sizes="100vw" width="3200" height="5973" loading="lazy" decoding="async" alt="Part 3 board, A Place to Dwell: the dwelling and its frame system at the Monte Ne retreat" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAtABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1eAXMl9I5kPkq5G0nrVoPtkKseGPyn+lURqK288sTRn75+YH3ptxPcGaQJjYig7duQ9AGkz4ZVAyx/QetFRojRvuGXDdcnlf8RRQBk3drMbqVhE5DMcEDNNxeiPZtm2+m01eQGK6kMZBZpMsQQTj0x9auCaPJHmJkHBG4dfSgCjZPel1Ehbbnnenb60VPbXe/K3GIpd2NjEA+2PWigDyu+e7h8Z6jc22j6vciO7Zm2PGsbAN2zzj3pt1cXh8zXpdL1RZBqSsbFYY9zDG8HeByo27c+9ds3gx21K9u21OQi6lZxH5fEYPb73NXofDu3T2tpLx2HmhwyrtxxjHWgDy/SJ3vvGtpcy6Tr0bTX6zfvQpjiBfODx90Z60V6pb+H0guIpftMrmNgQGJ7fjRQB//2Q=='); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
       <a href="#" class="back-to-nav" aria-label="Back to top">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path d="M6 10V2M2 6l4-4 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -664,7 +675,7 @@
       <p class="section-body">
         This project developed a truss frame system that shaded and defined the exterior space of the dwelling. The project's goal was to clearly articulate the boundary between interior and exterior.
       </p>
-      <img src="assets/p1-p2-spread.jpg" srcset="assets/sm/p1-p2-spread.jpg 1600w, assets/p1-p2-spread.jpg 3200w" sizes="100vw" width="3200" height="5547" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAqABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjYa7fnW9SW9uLkRpJILYmZwQQ5GV5we3XjFdFdarfRyRE60xllnCfZwrKQC+OuMdMV6W0aMfmRTjplQapa7L9k0qW4i2JJGVIcxhscjtUy0VxpXdjNsI5mjh8y5uGuBMUf5/lwCegz7UVi2Xi2/l8T6bYvJDLDcSFZCYNrD5SRg/UUUQkpK6BxcdGd4ZUBIJP5VW1O5gs7JpbqNpIQRuAAOOf8aS5vre2vIrd0cyTttXHTPWotZW1bTXm1COYwxYLIjHJ5A6A803sJbkdpNp12YpoLReXwj7VBBHpzmisTTRo19qcJt7O68zO5JROSVx/eG7K9+tFKOw5bmZJ8Qpnubxv7Li/0S5+zhpUIbO4jIPp9Krar8Qp5Bc2NzpkZRJFRizuivk5GCOSO/4V02p6VYS3DeZY2z5fJ3RKeevpUmoaVYToBNY20gH96JT3HtWClLubtR7HOaTq0UOrxfY7CKIMQxPmyBuTt5B69e9FdBDptkNRicWdvvVjhvKXI5+lFVFvuZu3Y//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+      <img src="assets/p1-p2-spread.jpg" srcset="assets/sm/p1-p2-spread.jpg 1600w, assets/p1-p2-spread.jpg 3200w" sizes="100vw" width="3200" height="5547" loading="lazy" decoding="async" alt="Part 2 board, Tectonic Assemblies: the truss frame that shades the dwelling's outdoor space" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAqABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjYa7fnW9SW9uLkRpJILYmZwQQ5GV5we3XjFdFdarfRyRE60xllnCfZwrKQC+OuMdMV6W0aMfmRTjplQapa7L9k0qW4i2JJGVIcxhscjtUy0VxpXdjNsI5mjh8y5uGuBMUf5/lwCegz7UVi2Xi2/l8T6bYvJDLDcSFZCYNrD5SRg/UUUQkpK6BxcdGd4ZUBIJP5VW1O5gs7JpbqNpIQRuAAOOf8aS5vre2vIrd0cyTttXHTPWotZW1bTXm1COYwxYLIjHJ5A6A803sJbkdpNp12YpoLReXwj7VBBHpzmisTTRo19qcJt7O68zO5JROSVx/eG7K9+tFKOw5bmZJ8Qpnubxv7Li/0S5+zhpUIbO4jIPp9Krar8Qp5Bc2NzpkZRJFRizuivk5GCOSO/4V02p6VYS3DeZY2z5fJ3RKeevpUmoaVYToBNY20gH96JT3HtWClLubtR7HOaTq0UOrxfY7CKIMQxPmyBuTt5B69e9FdBDptkNRicWdvvVjhvKXI5+lFVFvuZu3Y//Z'); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
       <a href="#" class="back-to-nav" aria-label="Back to top">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path d="M6 10V2M2 6l4-4 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -685,7 +696,7 @@
       <p class="section-body">
         This project explored massing through the aggregation of cubes, investigating light interaction and the relationship between solid and void. The end result was a small single-person dwelling.
       </p>
-      <img src="assets/p1-p1-spread.jpg" srcset="assets/sm/p1-p1-spread.jpg 1600w, assets/p1-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="3309" loading="lazy" decoding="async" alt="" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAZABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCe+vfECeMJlSbVfswviAFMmzZ5nQdsY/CtrxBNqscjiO5v40d08tot/UdVIHQEc5/CuvZTpc1xd3t3JJC8g8pOTsz/AA/TNX4Z/tESyKrqD2PUVlOHO1raxcZcq2ueU6Xd+IpPFFuklxqf2YXq79/mBdu/p9KK9aGfU9aK1MwIDZVgCCMEHvTWYRqBtGOgA4xUlIaYCI29c4xRSjpRQB//2Q=='); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
+      <img src="assets/p1-p1-spread.jpg" srcset="assets/sm/p1-p1-spread.jpg 1600w, assets/p1-p1-spread.jpg 3200w" sizes="100vw" width="3200" height="3309" loading="lazy" decoding="async" alt="Part 1 board, Modular Mass: a small dwelling massed from aggregated cubes" class="project-img ph ph-wait" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAAZABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCe+vfECeMJlSbVfswviAFMmzZ5nQdsY/CtrxBNqscjiO5v40d08tot/UdVIHQEc5/CuvZTpc1xd3t3JJC8g8pOTsz/AA/TNX4Z/tESyKrqD2PUVlOHO1raxcZcq2ueU6Xd+IpPFFuklxqf2YXq79/mBdu/p9KK9aGfU9aK1MwIDZVgCCMEHvTWYRqBtGOgA4xUlIaYCI29c4xRSjpRQB//2Q=='); width: 100vw; margin-left: calc(50% - 50vw); display: block;">
       <a href="#" class="back-to-nav" aria-label="Back to top">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path d="M6 10V2M2 6l4-4 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -905,5 +916,6 @@
   })();
 </script>
 
+<script src="lightbox.js" defer></script>
 </body>
 </html>

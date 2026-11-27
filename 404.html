@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — Alec Wright</title>
+  <meta name="robots" content="noindex">
+  <!-- Served for any missing address, at any depth, so every link here starts from the site root -->
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>try{var m=sessionStorage.getItem('mode'),h=new Date().getHours();if(m?m==='night':(h>=20||h<6))document.documentElement.classList.add('night');}catch(e){}</script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400&f[]=satoshi@400,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    /* the same fine grid as the gallery, still */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
+      color: #111111;
+      background-color: #eeeeee;
+      background-image:
+        linear-gradient(rgba(17,17,17,0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,17,17,0.075) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: center center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .night body {
+      color: #e8e5df;
+      background-color: #111111;
+      background-image:
+        linear-gradient(rgba(232,229,223,0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,229,223,0.075) 1px, transparent 1px);
+    }
+
+    main {
+      max-width: 520px;
+      text-align: center;
+    }
+
+    .code {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6b6b6b;
+      margin-bottom: 18px;
+    }
+
+    .night .code { color: #9a978f; }
+
+    h1 {
+      font-family: 'Zodiak', Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #4a4a4a;
+      margin-bottom: 36px;
+    }
+
+    .night p { color: #b9b6ae; }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    a:hover { transform: translateY(-1px); background: #2a2a2a; }
+    .night a { background: #e8e5df; color: #111111; }
+    .night a:hover { background: #ffffff; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">404 · Page not found</p>
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be mistyped, or the page has moved. Everything is in the gallery.</p>
+    <a href="/">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to the gallery
+    </a>
+  </main>
+</body>
+</html>
