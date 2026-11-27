@@ -10,8 +10,8 @@
   <meta property="og:site_name" content="Alec Wright">
   <meta property="og:title" content="Alec Wright — Architecture Portfolio">
   <meta property="og:description" content="Studio work from the Fay Jones School of Architecture and Design, University of Arkansas.">
-  <meta property="og:url" content="https://alecportfolio.aleccwright2.workers.dev/">
-  <meta property="og:image" content="https://alecportfolio.aleccwright2.workers.dev/assets/og-image.jpg">
+  <meta property="og:url" content="https://awright.design/">
+  <meta property="og:image" content="https://awright.design/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Chimera Co-Living Unit model by Alec Wright">
@@ -310,7 +310,9 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      transform: translate(-50%, -45%);
+      /* the small step back (translateZ) keeps it behind the card: inside the 3D ring, Safari
+         ignores z-index between layers in the same plane and drew the glow over the picture */
+      transform: translate3d(-50%, -45%, -2px);
       width: 110%;
       height: 110%;
       border-radius: 50%;
@@ -324,7 +326,7 @@
       position: absolute;
       bottom: -72px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, -1px); /* behind the card, as with the glow */
       width: 110%;
       height: 18px;
       background: radial-gradient(
@@ -526,11 +528,14 @@
       right: 24px;
       bottom: 24px;
       z-index: 71;
+      display: flex;
+      flex-direction: column;
       width: min(380px, calc(100vw - 32px));
+      /* dvh = the height you can actually see; on phones 100vh also counts the space behind
+         the browser's toolbars, which pushed the top of the panel (and its close button) off-screen */
       max-height: calc(100vh - 48px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 28px;
+      max-height: calc(100dvh - 48px);
+      overflow: hidden;
       border-radius: 18px;
       background: #1a1917;
       color: #e8e5df;
@@ -550,6 +555,26 @@
 
     .tab-panel > * { opacity: 0; transition: opacity 0.2s ease; }
     .tab-panel.is-open > * { opacity: 1; transition: opacity 0.3s ease 0.15s; }
+
+    /* only the contents scroll, so the close button always stays in reach at the top */
+    .tab-panel-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 28px;
+    }
+
+    /* the page dims behind an open panel; tapping it closes the panel */
+    .panel-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 69;
+      background: rgba(0,0,0,0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .panel-open .panel-backdrop { opacity: 1; pointer-events: auto; }
 
     .about-panel { width: min(420px, calc(100vw - 32px)); }
 
@@ -585,12 +610,13 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 32px;
-      height: 32px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
       border: none;
       border-radius: 50%;
-      background: transparent;
-      color: rgba(232,229,223,0.6);
+      background: rgba(26,25,23,0.8); /* stays readable over the photo and text scrolling beneath */
+      color: rgba(232,229,223,0.75);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -598,7 +624,7 @@
       transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .tab-close:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+    .tab-close:hover { color: #ffffff; background: rgba(60,58,55,0.9); }
 
     .contact-title {
       font-family: var(--font-display);
@@ -724,7 +750,8 @@
       .corner-tabs     { right: 16px; bottom: 16px; flex-direction: column; } /* stacked, clear of the title */
       .corner-tab      { padding: 0; }
       .corner-tab span { display: none; }
-      .tab-panel       { right: 12px; bottom: 12px; width: calc(100vw - 24px); max-height: calc(100vh - 24px); padding: 24px 20px; }
+      .tab-panel       { right: 12px; bottom: 12px; width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+      .tab-panel-body  { padding: 24px 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -866,6 +893,9 @@
 <!-- ══════════════════════════════════════════
      CORNER TABS — night switch, About, Contact. About and Contact grow into panels.
 ══════════════════════════════════════════ -->
+<!-- dims the page behind an open panel; a tap on it closes the panel -->
+<div class="panel-backdrop" id="panelBackdrop" aria-hidden="true"></div>
+
 <div class="corner-tabs" id="cornerTabs">
   <button class="corner-tab corner-tab--icon" id="modeToggle" type="button" aria-label="Switch to night mode">
     <svg class="mode-moon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
@@ -899,36 +929,38 @@
       <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
   </button>
-  <img class="about-photo" src="assets/aboutme2.jpg" alt="Alec Wright" width="1200" height="1800" loading="lazy" decoding="async">
-  <h2 class="contact-title" id="aboutTitle">Alec Wright</h2>
-  <p class="about-role">Architecture student &middot; Fay Jones School of Architecture and Design, University of Arkansas</p>
-  <p class="about-body">I'm drawn to the idea that buildings are one of the few things humans make that outlast them. Since childhood, I've been pulled toward creating and building, taking something imagined and making it real. Architecture, to me, is the discipline where craft, detail, and meaning come together, and it's what I'm constantly pushing myself to get better at.</p>
-  <p class="about-body">My work spans digital modeling, visualization, and design documentation built with Rhino 8, Revit, Lumion, Enscape, and the Adobe Creative Suite. This site documents my work as I move through the program, a running record of how my thinking and skills evolve.</p>
-  <div class="contact-links">
-    <a href="mailto:aleccwright@gmail.com">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-        <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-      aleccwright@gmail.com
-    </a>
-    <a href="https://www.linkedin.com/in/alec-wright18/" target="_blank" rel="noopener noreferrer">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M4 6.5v4.5M4 4.5v.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M7.5 11V8.5c0-1.1.9-2 2-2s2 .9 2 2V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M7.5 6.5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-      LinkedIn
-    </a>
-    <a href="https://www.instagram.com/alec_c_wright/" target="_blank" rel="noopener noreferrer">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="11.2" cy="3.8" r="0.75" fill="currentColor"/>
-      </svg>
-      @alec_c_wright
-    </a>
+  <div class="tab-panel-body">
+    <img class="about-photo" src="assets/aboutme2.jpg" alt="Alec Wright" width="1200" height="1800" loading="lazy" decoding="async">
+    <h2 class="contact-title" id="aboutTitle">Alec Wright</h2>
+    <p class="about-role">Architecture student &middot; Fay Jones School of Architecture and Design, University of Arkansas</p>
+    <p class="about-body">I'm drawn to the idea that buildings are one of the few things humans make that outlast them. Since childhood, I've been pulled toward creating and building, taking something imagined and making it real. Architecture, to me, is the discipline where craft, detail, and meaning come together, and it's what I'm constantly pushing myself to get better at.</p>
+    <p class="about-body">My work spans digital modeling, visualization, and design documentation built with Rhino 8, Revit, Lumion, Enscape, and the Adobe Creative Suite. This site documents my work as I move through the program, a running record of how my thinking and skills evolve.</p>
+    <div class="contact-links">
+      <a href="mailto:aleccwright@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        aleccwright@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/alec-wright18/" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M4 6.5v4.5M4 4.5v.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M7.5 11V8.5c0-1.1.9-2 2-2s2 .9 2 2V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M7.5 6.5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a href="https://www.instagram.com/alec_c_wright/" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="11.2" cy="3.8" r="0.75" fill="currentColor"/>
+        </svg>
+        @alec_c_wright
+      </a>
+    </div>
   </div>
 </section>
 
@@ -939,58 +971,60 @@
       <path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
   </button>
-
-  <form class="contact-form" id="contactForm" novalidate>
-    <h2 class="contact-title" id="contactTitle">Get in touch</h2>
-    <p class="contact-lede">Send me a message and it goes straight to my inbox.</p>
-    <label class="contact-field">
-      <span>Name</span>
-      <input name="name" type="text" autocomplete="name" placeholder="Your name" required>
-    </label>
-    <label class="contact-field">
-      <span>Email</span>
-      <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-    </label>
-    <label class="contact-field">
-      <span>Message</span>
-      <textarea name="message" rows="5" placeholder="Hi Alec," required></textarea>
-    </label>
-    <input class="contact-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="contact-send" id="contactSend" type="submit">Send</button>
-    <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
-  </form>
-
-  <div class="contact-done" id="contactDone" hidden>
-    <h2 class="contact-title">Thanks!</h2>
-    <p class="contact-lede">Your message is on its way. I'll get back to you soon.</p>
-    <button class="contact-again" id="contactAgain" type="button">Send another message</button>
-  </div>
-
-  <div class="contact-links">
-    <a href="mailto:aleccwright@gmail.com">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-        <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-      aleccwright@gmail.com
-    </a>
-    <a href="https://www.linkedin.com/in/alec-wright18/" target="_blank" rel="noopener noreferrer">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M4 6.5v4.5M4 4.5v.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M7.5 11V8.5c0-1.1.9-2 2-2s2 .9 2 2V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M7.5 6.5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-      LinkedIn
-    </a>
-    <a href="https://www.instagram.com/alec_c_wright/" target="_blank" rel="noopener noreferrer">
-      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="11.2" cy="3.8" r="0.75" fill="currentColor"/>
-      </svg>
-      @alec_c_wright
-    </a>
+  <div class="tab-panel-body">
+  
+    <form class="contact-form" id="contactForm" novalidate>
+      <h2 class="contact-title" id="contactTitle">Get in touch</h2>
+      <p class="contact-lede">Send me a message and it goes straight to my inbox.</p>
+      <label class="contact-field">
+        <span>Name</span>
+        <input name="name" type="text" autocomplete="name" placeholder="Your name" required>
+      </label>
+      <label class="contact-field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <label class="contact-field">
+        <span>Message</span>
+        <textarea name="message" rows="5" placeholder="Hi Alec," required></textarea>
+      </label>
+      <input class="contact-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="contact-send" id="contactSend" type="submit">Send</button>
+      <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
+  
+    <div class="contact-done" id="contactDone" hidden>
+      <h2 class="contact-title">Thanks!</h2>
+      <p class="contact-lede">Your message is on its way. I'll get back to you soon.</p>
+      <button class="contact-again" id="contactAgain" type="button">Send another message</button>
+    </div>
+  
+    <div class="contact-links">
+      <a href="mailto:aleccwright@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="1" y="2.5" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M1 5l6.5 4.5L14 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        aleccwright@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/alec-wright18/" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M4 6.5v4.5M4 4.5v.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M7.5 11V8.5c0-1.1.9-2 2-2s2 .9 2 2V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M7.5 6.5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a href="https://www.instagram.com/alec_c_wright/" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="11.2" cy="3.8" r="0.75" fill="currentColor"/>
+        </svg>
+        @alec_c_wright
+      </a>
+    </div>
   </div>
 </section>
 
@@ -2179,6 +2213,8 @@ Object.entries(PANELS).forEach(([name, p]) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && openPanel) setPanel(null);
 });
+// a tap anywhere outside the open panel closes it
+document.getElementById('panelBackdrop').addEventListener('click', () => setPanel(null));
 
 // ────────────────────────────────────────────────────────────
 // CONTACT — messages go through Web3Forms straight to my inbox,

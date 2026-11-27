@@ -51,6 +51,10 @@ This file is not published (it's listed in `.assetsignore`).
 - [x] **Chimera model photos reordered**: the cover as a full-width banner, then the frame
       half (left) and solid half (right) side by side.
 
+- [x] **iPhone fixes**: the About / Contact panels fit the visible screen with the close
+      button always in reach (and a tap outside closes them); the card glow no longer
+      draws over the front card in Safari / iPhone browsers.
+
 ## Waiting on you — needs files
 
 - [ ] **Magazine-style project pages** (biggest upgrade). The Chimera model photos are the
@@ -76,7 +80,8 @@ This file is not published (it's listed in `.assetsignore`).
 
 ## Notes
 
-- Live site: https://alecportfolio.aleccwright2.workers.dev (deploys from GitHub).
+- Live site: https://awright.design (also reachable at alecportfolio.aleccwright2.workers.dev);
+  deploys from GitHub on every push to master. Link-preview tags use awright.design.
 - The working folder is `Box\Website Master Folder\VS Code Database`. The copy on the
   Desktop is an old clone (Aug 2026) — don't add files there.
 - New images go in `originals/`, then run
