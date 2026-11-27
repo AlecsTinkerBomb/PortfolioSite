@@ -55,6 +55,14 @@ This file is not published (it's listed in `.assetsignore`).
       button always in reach (and a tap outside closes them); the card glow no longer
       draws over the front card in Safari / iPhone browsers.
 
+- [x] **Chimera cover recentered**: model centered at the same size (149px trimmed off the
+      left, backdrop extended on the right); card, page, banner, preview image all updated.
+- [x] **Bigger project cards**: 25% bigger on phones and on large screens (1080p and up).
+      On laptop-height screens they grow only as far as fits between the caption and the
+      ALEC WRIGHT PORTFOLIO title (your call: no overlaps), and the ring centres in that space.
+- [x] **"In Progress" tag** on the Chimera card (was "Most Recent"). Set per project with
+      `badge:` in `PROJECTS`; the gallery still lands on the project marked `recent: true`.
+
 ## Waiting on you — needs files
 
 - [ ] **Magazine-style project pages** (biggest upgrade). The Chimera model photos are the

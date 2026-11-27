@@ -25,6 +25,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
   <!-- Everything the intro needs, fetched first: the skyline and the gallery covers -->
   <link rel="preload" as="image" href="assets/cityskyline2.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/alec-wright-portfolio.png">
   <link rel="preload" as="image" href="assets/sm/p1carouselcover.jpg" imagesrcset="assets/sm/p1carouselcover.jpg 1600w, assets/p1carouselcover.jpg 3200w" imagesizes="(max-width: 639px) 225px, 480px">
   <link rel="preload" as="image" href="assets/p2carouselcover.jpeg">
   <link rel="preload" as="image" href="assets/sm/p3carouselcover.jpg" imagesrcset="assets/sm/p3carouselcover.jpg 1600w, assets/p3carouselcover.jpg 3200w" imagesizes="(max-width: 639px) 225px, 480px">
@@ -151,18 +152,20 @@
     /* Intro already played this session: show the city fully built */
     .intro-done .entry-skyline { -webkit-mask-image: none; mask-image: none; }
 
-    /* ─── ENTRY ASCII — title along the bottom ─── */
-    .entry-ascii {
+    /* ─── ENTRY TITLE — "Alec Wright Portfolio" along the bottom (assets/alec-wright-portfolio.png) ───
+       The artwork is drawn for a light background: transparent letter faces with grey extruded sides.
+       This whole layer is colour-inverted in the light gallery, so the title carries its own invert to
+       cancel that out — it shows as drawn by day, and inverted on the dark intro and at night.
+       Same height as the ASCII title it replaced, so the gallery's spacing works out the same. */
+    .entry-title {
       position: absolute;
       bottom: 32px;
       left: 36px;
       z-index: 2;
-      white-space: pre;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: clamp(4px, min(1.65vw, 1.6vh), 15px);
-      line-height: 1.15;
-      color: #ffffff;
-      letter-spacing: 0;
+      display: block;
+      height: clamp(60px, min(26vw, 20.2vh), 190px);
+      width: auto;
+      filter: invert(1);
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
@@ -226,8 +229,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1100px;
+      /* 1375px = 1100 × 1.25, grown with the cards and the ring so the ring keeps its look */
+      perspective: 1375px;
       perspective-origin: 50% 50%;
+      /* on desktop the ring sits midway between the caption room at the top and the title (cardDims) */
+      transform: translateY(var(--ring-shift, 0px));
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
@@ -836,17 +842,7 @@
      ENTRY PAGE
 ══════════════════════════════════════════ -->
 <section id="entry" aria-label="Intro">
-  <pre class="entry-ascii" aria-label="Alec Wright Portfolio">    _    _     _____ ____   __        ______  ___ ____ _   _ _____
-   / \  | |   | ____/ ___|  \ \      / /  _ \|_ _/ ___| | | |_   _|
-  / _ \ | |   |  _|| |       \ \ /\ / /| |_) || | |  _| |_| | | |
- / ___ \| |___| |__| |___     \ V  V / |  _ < | | |_| |  _  | | |
-/_/   \_\_____|_____\____|     \_/\_/  |_| \_\___\____|_| |_| |_|
-
- ____   ___  ____ _____ _____ ___  _     ___ ___
-|  _ \ / _ \|  _ \_   _|  ___/ _ \| |   |_ _/ _ \
-| |_) | | | | |_) || | | |_ | | | | |    | | | | |
-|  __/| |_| |  _ < | | |  _|| |_| | |___ | | |_| |
-|_|    \___/|_| \_\|_| |_|   \___/|_____|___\___/</pre>
+  <img class="entry-title" src="assets/alec-wright-portfolio.png" width="1000" height="456" alt="Alec Wright Portfolio" draggable="false" fetchpriority="high" />
   <img class="entry-skyline" src="assets/cityskyline2.png" width="2092" height="768" alt="" aria-hidden="true" draggable="false" fetchpriority="high" />
   <div class="entry-stars" aria-hidden="true"></div>
   <div class="entry-flyers" aria-hidden="true">
@@ -1107,7 +1103,7 @@
 // DATA
 // ────────────────────────────────────────────────────────────
 // coverSm is the 1600px copy in assets/sm — all the carousel card needs.
-// recent: the card the gallery lands on, marked "Most Recent".
+// recent: the card the gallery lands on. badge: an optional tag on the card's corner (e.g. 'In Progress').
 // A project without a cover yet shows as a plain "Coming soon" card that doesn't open;
 // give it cover (+ coverSm) and url once its images and page are ready.
 // New projects go on the end, so the project pages' PROJECT_INDEX values stay right.
@@ -1115,7 +1111,7 @@ const PROJECTS = [
   { name: 'Monte Ne Artists Retreat', cover: 'assets/p1carouselcover.jpg',  coverSm: 'assets/sm/p1carouselcover.jpg', type: 'Architecture', year: 'January – May 2025', url: 'monte-ne-artists-retreat.html' },
   { name: 'Fayetteville Art Hall',    cover: 'assets/p2carouselcover.jpeg', type: 'Urban Design',  year: 'January – May 2025', url: 'fayetteville-art-hall.html' },
   { name: 'Civil Culinary Center',    cover: 'assets/p3carouselcover.jpg',  coverSm: 'assets/sm/p3carouselcover.jpg', type: 'Interior',      year: 'January – May 2026', url: 'civil-culinary-center.html' },
-  { name: 'Chimera Co-Living Unit',   cover: 'assets/p4carouselcover.jpg',  coverSm: 'assets/sm/p4carouselcover.jpg', type: 'Architecture', year: 'August – December 2026', url: 'chimera-co-living-unit.html', recent: true },
+  { name: 'Chimera Co-Living Unit',   cover: 'assets/p4carouselcover.jpg',  coverSm: 'assets/sm/p4carouselcover.jpg', type: 'Architecture', year: 'August – December 2026', url: 'chimera-co-living-unit.html', recent: true, badge: 'In Progress' },
 ];
 
 // ────────────────────────────────────────────────────────────
@@ -1123,7 +1119,7 @@ const PROJECTS = [
 // ────────────────────────────────────────────────────────────
 const CARD_COUNT = PROJECTS.length;
 const CARD_STEP  = 360 / CARD_COUNT;
-const HOME_INDEX = Math.max(0, PROJECTS.findIndex(p => p.recent)); // the first reveal lands on the Most Recent project
+const HOME_INDEX = Math.max(0, PROJECTS.findIndex(p => p.recent)); // the first reveal lands on the most recent project
 const HOME_ANGLE = HOME_INDEX * CARD_STEP;
 
 // ────────────────────────────────────────────────────────────
@@ -1180,12 +1176,13 @@ const birdEl        = document.getElementById('entryBird');
 const captionEl     = document.getElementById('carouselCaption');
 const siteIdEl      = document.getElementById('siteId');
 const cornerTabs    = document.getElementById('cornerTabs');
+const titleEl       = document.querySelector('.entry-title');
 const outers = [], parts = [];
 
-// The ring is viewed through the carousel's CSS perspective (1100px)
-const PERSPECTIVE = parseFloat(getComputedStyle(carouselWrap).perspective) || 1100;
+// The ring is viewed through the carousel's CSS perspective (1375px)
+const PERSPECTIVE = parseFloat(getComputedStyle(carouselWrap).perspective) || 1375;
 
-const REVEAL_SPIN = -120; // ring starts 120° off and arrives at the Most Recent project when fully revealed
+const REVEAL_SPIN = -120; // ring starts 120° off and arrives at the most recent project when fully revealed
 
 // ────────────────────────────────────────────────────────────
 // AUDIO
@@ -1201,13 +1198,29 @@ function playEnterSound() {
 // ────────────────────────────────────────────────────────────
 function isMobile() { return window.innerWidth < 640; }
 
+// Cards are 25% bigger than the original sizes (225px phone / 480px desktop, Nov 2026). The ring's
+// radius and the CSS perspective grew by the same 25%, so the ring looks the same, only larger.
+const CARD_SCALE   = 1.25;
+const CAPTION_ROOM = 84; // the three-line caption above the front card, plus its gap to the card
+
 function cardDims() {
+  const vw = window.innerWidth;
   if (isMobile()) {
-    const w = Math.min(225, window.innerWidth * 0.56);
-    return { w, h: Math.round(w * 9 / 16), r: 200 };
+    const w = Math.min(225, vw * 0.56) * CARD_SCALE;
+    return { w, h: Math.round(w * 9 / 16), r: 200 * CARD_SCALE, shift: 0 };
   }
-  const w = Math.min(480, window.innerWidth * 0.33);
-  return { w, h: Math.round(w * 9 / 16), r: 320 };
+  const r      = 320 * CARD_SCALE;
+  const before = Math.min(480, vw * 0.33); // the desktop size before the 25%
+  // The front card and its caption have to fit between the identity line at the top and the
+  // title along the bottom. On shorter screens the card grows only as far as that space allows
+  // (never smaller than before), and the ring is centred in that space.
+  const vh     = window.innerHeight;
+  const top    = siteIdEl.getBoundingClientRect().bottom + 12 + CAPTION_ROOM;
+  const bottom = vh - 32 - titleEl.offsetHeight - 14;
+  const k      = 1.06 * PERSPECTIVE / (PERSPECTIVE - r); // how much bigger the front card looks than its layout size
+  const fit    = (bottom - top) / k * 16 / 9;
+  const w      = Math.max(before, Math.min(before * CARD_SCALE, fit));
+  return { w, h: Math.round(w * 9 / 16), r, shift: Math.round((top + bottom) / 2 - vh / 2) };
 }
 
 function normAngle(a) {
@@ -1250,7 +1263,7 @@ function buildCarousel() {
     card.className = pending ? 'c-card c-card--pending' : 'c-card';
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
-    const details = [proj.type, proj.year].filter(Boolean).join(', ');
+    const details = [proj.type, proj.year, proj.badge && proj.badge.toLowerCase()].filter(Boolean).join(', ');
     card.setAttribute('aria-label', pending
       ? `${proj.name}, coming soon`
       : `View ${proj.name}${details ? `, ${details}` : ''}`);
@@ -1288,10 +1301,10 @@ function buildCarousel() {
       label.appendChild(soon);
     }
 
-    if (proj.recent) {
+    if (proj.badge) {
       const badge = document.createElement('div');
       badge.className = 'c-badge';
-      badge.textContent = 'Most Recent';
+      badge.textContent = proj.badge;
       card.appendChild(badge);
     }
 
@@ -1354,7 +1367,8 @@ function buildCarousel() {
 // RESIZE CARDS
 // ────────────────────────────────────────────────────────────
 function resizeCards() {
-  const { w, h } = cardDims();
+  const { w, h, shift } = cardDims();
+  hubEl.style.setProperty('--ring-shift', shift + 'px');
   outers.forEach(o => {
     o.style.width  = w + 'px';
     o.style.height = h + 'px';
@@ -1467,10 +1481,10 @@ function updateCaption() {
 // Sits just above the front card's top-left corner (the front card is scaled up 6% and
 // brought forward by the ring's radius, so it looks bigger than its layout size)
 function placeCaption() {
-  const { w, h, r } = cardDims();
+  const { w, h, r, shift } = cardDims();
   const k = 1.06 * PERSPECTIVE / (PERSPECTIVE - r);
   captionEl.style.left   = `calc(50% - ${Math.round(w / 2 * k)}px)`;
-  captionEl.style.bottom = `calc(50% + ${Math.round(h / 2 * k + 18)}px)`;
+  captionEl.style.bottom = `calc(50% + ${Math.round(h / 2 * k + 18 - shift)}px)`; // follows the ring's shift
 }
 
 // ────────────────────────────────────────────────────────────
@@ -1726,7 +1740,7 @@ function applyIntroState(p) {
   const inert = p < 0.98;
   if (hubEl.inert !== inert) hubEl.inert = inert;
 
-  // Ring spins in, landing on the Most Recent project
+  // Ring spins in, landing on the most recent project
   if (view !== 'hub') {
     angle = HOME_ANGLE + REVEAL_SPIN * (1 - p);
     updateRing();
@@ -1844,7 +1858,7 @@ function makeStars() {
   starsEl.textContent = '';
   if (!night) return;
   const top    = skylineEl.offsetHeight + 30;
-  const bottom = scrollTrack.offsetHeight - document.querySelector('.entry-ascii').offsetHeight - 70;
+  const bottom = scrollTrack.offsetHeight - titleEl.offsetHeight - 70;
   const width  = window.innerWidth;
   if (bottom - top < 40) return;
   const count  = Math.max(8, Math.min(40, Math.round(width * (bottom - top) / 22000)));
@@ -2376,7 +2390,7 @@ document.getElementById('projectBack').addEventListener('click', closeProject);
   const decoded = img => img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   const within  = (promise, ms) => Promise.race([promise, new Promise(r => setTimeout(r, ms))]);
   const coversReady = within(Promise.all(parts.filter(pt => pt.img.src).map(pt => decoded(pt.img))), 8000);
-  within(decoded(skylineEl), 6000).then(() => playIntro(coversReady));
+  within(Promise.all([decoded(skylineEl), decoded(titleEl)]), 6000).then(() => playIntro(coversReady));
 })();
 
 // Leaving for a project: hide the page so a Back-button restore never shows the expanded cover…
